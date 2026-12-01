@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學前特教溝通平台｜版面提案</title>
+<style>
+    :root {
+        --ink: #203449;
+        --muted: #748397;
+        --line: #e7edf2;
+        --bg: #f4f7fa;
+        --white: #fff;
+        --blue: #4779a8;
+        --blue-soft: #edf4fa;
+        --teal: #4a8f84;
+        --teal-soft: #edf7f4;
+        --violet: #7866a8;
+        --violet-soft: #f3f0f9;
+        --orange: #bd8751;
+        --orange-soft: #fbf4ec;
+        --rose: #b86f7d;
+        --rose-soft: #fbf0f2;
+        --cyan: #4d8495;
+        --cyan-soft: #edf5f7;
+        --shadow: 0 8px 24px rgba(34, 57, 78, .055);
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 15px/1.6 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    button { font: inherit; }
+    .app { min-height: 100vh; display: flex; }
+    .sidebar {
+        width: 238px;
+        flex: 0 0 238px;
+        background: var(--white);
+        border-right: 1px solid var(--line);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 30px; }
+    .brand-mark {
+        width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+        color: white; font-size: 19px; background: linear-gradient(145deg, #5688b5, #416d97);
+    }
+    .brand strong { font-size: 15px; line-height: 1.35; letter-spacing: .2px; }
+    .nav-label { color: #9aa7b5; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; padding: 4px 12px 9px; }
+    .nav { display: grid; gap: 5px; }
+    .nav button {
+        border: 0; background: transparent; color: #66778a; text-align: left;
+        display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+        border-radius: 10px; cursor: pointer; transition: .15s;
+    }
+    .nav button:hover { background: #f5f8fa; color: var(--ink); }
+    .nav button.active { background: var(--blue-soft); color: #315d84; font-weight: 700; }
+    .nav-icon { width: 21px; text-align: center; font-size: 17px; }
+    .nav-spacer { height: 18px; }
+    .sidebar-note {
+        margin-top: auto; padding: 15px; border-radius: 13px;
+        background: #f7f9fb; color: var(--muted); font-size: 12px;
+    }
+    .sidebar-note strong { display: block; color: #52677b; margin-bottom: 4px; font-size: 13px; }
+    .workspace { min-width: 0; flex: 1; }
+    .topbar {
+        height: 70px; padding: 0 38px; background: rgba(255,255,255,.92);
+        border-bottom: 1px solid var(--line); display: flex; align-items: center;
+        justify-content: space-between; gap: 20px;
+    }
+    .crumb { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+    .home-link { border: 0; background: none; color: #527da2; font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 0; }
+    .crumb-separator { color: #bdc7d0; }
+    .top-actions { display: flex; align-items: center; gap: 18px; }
+    .case-pill, .profile { display: flex; align-items: center; gap: 9px; }
+    .case-pill { background: #f5f8fa; border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; font-size: 13px; }
+    .avatar {
+        width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+        color: #416d97; background: #e5eef6; font-size: 14px; font-weight: 800;
+    }
+    .profile-name { font-size: 13px; font-weight: 700; }
+    .profile-role { color: var(--muted); font-size: 11px; }
+    .icon-button { border: 0; background: none; color: #61758a; font-size: 19px; cursor: pointer; }
+    main { max-width: 1430px; margin: auto; padding: 32px 38px 56px; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: .2px; line-height: 1.3; }
+    .subheading { color: var(--muted); margin-top: 5px; font-size: 14px; }
+    .date-note { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .case-card {
+        background: linear-gradient(105deg, #fff 0%, #f8fbfd 100%);
+        border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px;
+        display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+    .case-main { display: flex; align-items: center; gap: 15px; }
+    .case-avatar {
+        width: 54px; height: 54px; border-radius: 16px; background: var(--blue-soft);
+        display: grid; place-items: center; color: #4f7da5; font-size: 27px;
+    }
+    .eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .7px; }
+    .case-name { font-size: 19px; font-weight: 800; margin: 1px 0; }
+    .case-desc { color: var(--muted); font-size: 13px; }
+    .case-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { border-radius: 99px; padding: 5px 10px; background: #f1f5f8; color: #65788b; font-size: 12px; }
+    .tag.ok { background: var(--teal-soft); color: #508276; }
+    .outline-button {
+        white-space: nowrap; border: 1px solid #d6e1ea; border-radius: 9px; padding: 9px 13px;
+        color: #4b6f90; background: white; font-weight: 700; cursor: pointer;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 29px; }
+    .stat {
+        background: white; border: 1px solid var(--line); border-radius: 13px; padding: 16px 18px;
+        display: flex; align-items: center; gap: 13px; box-shadow: var(--shadow);
+    }
+    .stat-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; font-size: 18px; }
+    .stat-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    .stat-icon.rose { background: var(--rose-soft); color: var(--rose); }
+    .stat-icon.orange { background: var(--orange-soft); color: var(--orange); }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-weight: 800; font-size: 18px; line-height: 1.35; }
+    .stat-value small { color: var(--muted); font-weight: 500; font-size: 12px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 0 13px; }
+    h2 { font-size: 17px; margin: 0; }
+    .section-hint { color: var(--muted); font-size: 12px; }
+    .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .module-card {
+        --accent: var(--blue); --tint: var(--blue-soft);
+        background: white; border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+        min-height: 142px; box-shadow: var(--shadow); cursor: pointer;
+        transition: transform .16s, box-shadow .16s, border-color .16s;
+    }
+    .module-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(34,57,78,.10); border-color: #d3e0e9; }
+    .module-card.green { --accent: var(--teal); --tint: var(--teal-soft); }
+    .module-card.purple { --accent: var(--violet); --tint: var(--violet-soft); }
+    .module-card.orange { --accent: var(--orange); --tint: var(--orange-soft); }
+    .module-card.rose { --accent: var(--rose); --tint: var(--rose-soft); }
+    .module-card.cyan { --accent: var(--cyan); --tint: var(--cyan-soft); }
+    .module-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .module-icon {
+        width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--tint); color: var(--accent); font-size: 19px;
+    }
+    .module-arrow { color: #a4b0bb; font-size: 18px; }
+    .module-card h3 { margin: 10px 0 2px; font-size: 15px; }
+    .module-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .8fr); gap: 16px; margin-top: 28px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 19px; box-shadow: var(--shadow); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+    .text-link { border: 0; background: none; color: #527da2; font-size: 12px; cursor: pointer; }
+    .activity-list { display: grid; }
+    .activity {
+        display: grid; grid-template-columns: 35px 1fr auto; gap: 10px; align-items: center;
+        padding: 11px 0; border-top: 1px solid #f0f3f5;
+    }
+    .activity:first-child { border-top: 0; }
+    .activity-dot { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: #f2f6f8; color: #65829a; }
+    .activity-title { font-size: 13px; font-weight: 700; }
+    .activity-meta { color: var(--muted); font-size: 11px; }
+    .activity-time { color: #9aa6b2; font-size: 11px; white-space: nowrap; }
+    .team-list { display: grid; gap: 12px; }
+    .team-row { display: flex; align-items: center; gap: 10px; }
+    .team-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #edf3f7; color: #597b96; font-size: 12px; font-weight: 800; }
+    .team-info { flex: 1; }
+    .team-name { font-size: 12px; font-weight: 700; }
+    .team-role { color: var(--muted); font-size: 11px; }
+    .team-status { width: 7px; height: 7px; background: #73ad94; border-radius: 50%; }
+    .footer-note { color: #9aa7b3; font-size: 11px; text-align: center; margin-top: 25px; }
+    .inner-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; align-items: start; }
+    .content-panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+    .content-row { padding: 14px 0; border-bottom: 1px solid #edf1f4; display: flex; justify-content: space-between; gap: 12px; }
+    .content-row:last-child { border-bottom: 0; }
+    .content-row strong { display: block; font-size: 14px; }
+    .content-row span { color: var(--muted); font-size: 12px; }
+    .badge { background: var(--rose-soft); color: var(--rose); padding: 4px 8px; border-radius: 99px; height: fit-content; font-size: 11px; white-space: nowrap; }
+    .primary-button { background: #4d7fa9; border: 0; border-radius: 9px; color: white; padding: 9px 13px; font-weight: 700; cursor: pointer; }
+    .mock-summary { background: #f3f7fb; border-left: 3px solid #6c94b6; padding: 13px 15px; border-radius: 8px; font-size: 13px; color: #536b80; }
+    .mobile-menu { display: none; }
+    @media (max-width: 1050px) {
+        .sidebar { width: 208px; flex-basis: 208px; }
+        main { padding: 27px 25px 42px; }
+        .topbar { padding: 0 25px; }
+        .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .inner-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+        .sidebar { display: none; }
+        .topbar { height: 60px; padding: 0 16px; }
+        .mobile-menu { display: inline-block; }
+        .crumb { margin-right: auto; }
+        .crumb-separator, #crumb { display: none; }
+        .top-actions { gap: 10px; }
+        .case-pill { font-size: 11px; padding: 6px 8px; }
+        .profile-name, .profile-role { display: none; }
+        main { padding: 23px 16px 36px; }
+        .page-heading { align-items: flex-start; margin-bottom: 17px; }
+        h1 { font-size: 22px; }
+        .date-note { font-size: 11px; }
+        .case-card { align-items: flex-start; padding: 17px; flex-wrap: wrap; }
+        .case-avatar { width: 46px; height: 46px; font-size: 23px; }
+        .case-name { font-size: 17px; }
+        .case-tags { width: 100%; padding-left: 61px; }
+        .outline-button { margin-left: 61px; }
+        .stats { gap: 8px; }
+        .stat { display: block; padding: 12px 10px; }
+        .stat-icon { width: 32px; height: 32px; margin-bottom: 7px; }
+        .stat-value { font-size: 16px; }
+        .stat-value small { display: block; }
+        .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        .module-card { padding: 13px; min-height: 132px; }
+        .module-card h3 { font-size: 13px; }
+        .module-card p { font-size: 11px; }
+        .lower-grid { grid-template-columns: 1fr; gap: 12px; }
+        .panel { padding: 16px; }
+        .section-hint { display: none; }
+    }
+    @media (max-width: 390px) {
+        .module-grid { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+        .stat { display: flex; align-items: center; }
+        .stat-icon { margin: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">✿</div><strong>學前特教<br>溝通平台</strong></div>
+        <div class="nav-label">個案合作空間</div>
+        <nav class="nav" id="nav">
+            <button class="active" data-view="home"><span class="nav-icon">⌂</span>首頁總覽</button>
+            <div class="nav-spacer"></div>
+            <div class="nav-label">功能模組</div>
+            <button data-view="records"><span class="nav-icon">▤</span>治療紀錄</button>
+            <button data-view="iep"><span class="nav-icon">▣</span>IEP 目標與檔案</button>
+            <button data-view="messages"><span class="nav-icon">☷</span>留言板</button>
+            <button data-view="questions"><span class="nav-icon">？</span>提問回覆</button>
+            <button data-view="calendar"><span class="nav-icon">▦</span>行事曆</button>
+            <button data-view="home-log"><span class="nav-icon">⌂</span>居家表現</button>
+        </nav>
+        <div class="sidebar-note"><strong>以孩子為中心</strong>讓家庭、教室與治療情境的觀察和策略，在同一個空間中連結。</div>
+    </aside>
+    <section class="workspace">
+        <header class="topbar">
+            <button class="icon-button mobile-menu" aria-label="開啟選單">☰</button>
+            <div class="crumb"><button class="home-link" data-view="home">⌂ 首頁</button><span class="crumb-separator">/</span><span id="crumb">首頁總覽</span></div>
+            <div class="top-actions">
+                <div class="case-pill">個案 <strong>示意個案 A</strong>　⌄</div>
+                <button class="icon-button" aria-label="通知">♧</button>
+                <div class="profile"><div class="avatar">師</div><div><div class="profile-name">林老師</div><div class="profile-role">班級教師</div></div></div>
+            </div>
+        </header>
+        <main id="main"></main>
+    </section>
+</div>
+<script>
+const modules = [
+    { id: 'records', icon: '▤', title: '治療紀錄', desc: '查看課程表現與專業建議', color: 'blue' },
+    { id: 'iep', icon: '▣', title: 'IEP 目標與檔案', desc: '共同掌握目標、策略與文件', color: 'green' },
+    { id: 'messages', icon: '☷', title: '留言板', desc: '分享日常觀察與團隊訊息', color: 'purple' },
+    { id: 'questions', icon: '？', title: '提問回覆', desc: '聚焦議題，追蹤策略討論', color: 'cyan' },
+    { id: 'calendar', icon: '▦', title: '行事曆', desc: '查看會議、治療與重要安排', color: 'orange' },
+    { id: 'home-log', icon: '⌂', title: '居家表現', desc: '連結家庭觀察與專業回饋', color: 'rose' }
+];
+const labels = { home: '首頁總覽', records: '治療紀錄', iep: 'IEP 目標與檔案', messages: '留言板', questions: '提問回覆', calendar: '行事曆', 'home-log': '居家表現' };
+const home = () => `
+    <div class="page-heading"><div><h1>早安，林老師</h1><div class="subheading">一起看看示意個案 A 最近的學習與合作進度。</div></div><div class="date-note">星期一・9 月 15 日</div></div>
+    <section class="case-card">
+        <div class="case-main"><div class="case-avatar">♧</div><div><div class="eyebrow">目前服務個案</div><div class="case-name">示意個案 A</div><div class="case-desc">幼兒園中班 ・ 個案資料由教師維護</div></div></div>
+        <div class="case-tags"><span class="tag ok">● 團隊合作中</span><span class="tag">能力觀察已更新</span></div>
+        <button class="outline-button" data-view="iep">查看能力與目標　→</button>
+    </section>
+    <section class="stats">
+        <div class="stat"><div class="stat-icon blue">▤</div><div><div class="stat-label">近期治療紀錄</div><div class="stat-value">2 <small>筆新紀錄</small></div></div></div>
+        <div class="stat"><div class="stat-icon rose">？</div><div><div class="stat-label">需要留意</div><div class="stat-value">3 <small>則待回覆提問</small></div></div></div>
+        <div class="stat"><div class="stat-icon orange">▦</div><div><div class="stat-label">下一個行程</div><div class="stat-value">9/18 <small>語言治療</small></div></div></div>
+    </section>
+    <div class="section-heading"><h2>團隊合作功能</h2><span class="section-hint">依照日常工作情境快速進入</span></div>
+    <section class="module-grid">${modules.map(m => `<article class="module-card ${m.color}" data-view="${m.id}"><div class="module-top"><div class="module-icon">${m.icon}</div><span class="module-arrow">↗</span></div><h3>${m.title}</h3><p>${m.desc}</p></article>`).join('')}</section>
+    <section class="lower-grid">
+        <div class="panel"><div class="panel-head"><h2>近期動態</h2><button class="text-link">查看全部　→</button></div><div class="activity-list">
+            <div class="activity"><div class="activity-dot">▤</div><div><div class="activity-title">治療師新增一筆課程紀錄</div><div class="activity-meta">語言理解、溝通互動 ・ 治療師</div></div><div class="activity-time">今天 10:20</div></div>
+            <div class="activity"><div class="activity-dot">⌂</div><div><div class="activity-title">新增一則居家觀察</div><div class="activity-meta">日常作息 ・ 家長</div></div><div class="activity-time">昨天 19:35</div></div>
+            <div class="activity"><div class="activity-dot">？</div><div><div class="activity-title">有 3 則提問等待團隊回覆</div><div class="activity-meta">請查看提問回覆</div></div><div class="activity-time">待處理</div></div>
+        </div></div>
+        <div class="panel"><div class="panel-head"><h2>合作團隊</h2><button class="text-link">查看成員</button></div><div class="team-list">
+            <div class="team-row"><div class="team-avatar">林</div><div class="team-info"><div class="team-name">林老師</div><div class="team-role">班級教師</div></div><span class="team-status"></span></div>
+            <div class="team-row"><div class="team-avatar">陳</div><div class="team-info"><div class="team-name">陳治療師</div><div class="team-role">語言治療師</div></div><span class="team-status"></span></div>
+            <div class="team-row"><div class="team-avatar">家</div><div class="team-info"><div class="team-name">個案家長</div><div class="team-role">家庭成員</div></div><span class="team-status"></span></div>
+        </div></div>
+    </section>
+    <div class="footer-note">版面提案示意資料，非真實個案資訊</div>`;
+const rows = {
+    records: [['9 月 15 日 ・ 語言治療', '語言理解、溝通互動 ・ 參與良好', '融入點心時間的提問練習'], ['9 月 08 日 ・ 語言治療', '語言表達 ・ 需要口語提示', '以圖卡支持主動表達']],
+    iep: [['溝通互動：主動表達需求', '本學期目標 ・ 進行中', '建議於自由遊戲時提供選擇機會'], ['語言理解：理解兩步驟指令', '本學期目標 ・ 進行中', '搭配手勢與日常流程提示']],
+    questions: [['如何在團體活動中協助主動表達？', '提問者：林老師 ・ 回覆對象：治療師', '待回覆'], ['居家練習的提示方式是否需要調整？', '提問者：家長 ・ 回覆對象：團隊', '已回覆']],
+    calendar: [['9 月 18 日（四） 10:00', '語言治療 ・ 治療師', '個案服務'], ['9 月 22 日（一） 14:00', '個案團隊討論 ・ 教師／家長', '團隊會議']],
+    'home-log': [['晚餐時主動說出想要的食物', '家長觀察 ・ 昨天 19:35', '教師已閱 ・ 治療師鼓勵'], ['和家人輪流玩積木', '家長觀察 ・ 9 月 12 日', '有 2 則專業回饋']],
+    messages: [['教師 ・ 今天 09:20', '最近在點心時間會主動指向想吃的食物。', '日常觀察'], ['治療師 ・ 今天 10:20', '可先提供兩個選項，等待孩子主動表達，再給予口語示範。', '策略建議'], ['家長 ・ 昨天 19:35', '在家也有用手勢選擇，最近比較願意嘗試說出名稱。', '家庭回饋']]
+};
+function render(view) {
+    document.getElementById('crumb').textContent = labels[view];
+    document.querySelectorAll('#nav button[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    const main = document.getElementById('main');
+    if (view === 'home') { main.innerHTML = home(); return; }
+    const isMessages = view === 'messages';
+    const isQuestions = view === 'questions';
+    const data = rows[view] || [];
+    main.innerHTML = `
+        <div class="page-heading"><div><h1>${labels[view]}</h1><div class="subheading">${modules.find(m => m.id === view)?.desc || '以個案需求為核心，留下可追蹤的團隊合作紀錄。'}</div></div><button class="primary-button">${isMessages ? '✦ AI 重點摘要' : isQuestions ? '+ 我要提問' : view === 'records' || view === 'home-log' ? '+ 新增紀錄' : view === 'calendar' ? '+ 新增行程' : view === 'iep' ? '+ 新增目標' : '＋ 新增'}</button></div>
+        ${isMessages ? `<div class="mock-summary" style="margin-bottom:16px"><strong>AI 重點摘要</strong><br>團隊觀察到個案近期在家庭與班級情境都開始主動表達需求。建議延續選擇提問與等待回應的策略，並於日常作息中持續觀察。</div>` : ''}
+        <div class="inner-layout"><section class="content-panel">
+            ${isQuestions ? '<div class="section-heading"><h2>團隊提問</h2><span class="badge">3 則待回覆</span></div>' : ''}
+            ${data.map((r, i) => `<div class="content-row"><div><strong>${r[0]}</strong><span>${r[1]}<br>${r[2]}</span></div>${isQuestions ? `<span class="badge" style="${i ? 'background:var(--teal-soft);color:var(--teal)' : ''}">${i ? '已回覆' : '待回覆'}</span>` : '<span style="color:#90a0ae">⌄</span>'}</div>`).join('')}
+            ${isMessages ? '<div class="content-row"><strong>輸入訊息…</strong><button class="primary-button">送出</button></div>' : ''}
+        </section><aside class="content-panel"><div class="panel-head"><h2>${isMessages ? '合作提示' : '個案資訊'}</h2></div><p style="font-size:12px;color:var(--muted);margin:0 0 12px">${isMessages ? '摘要協助掌握討論方向，重要策略仍請團隊共同確認。' : '示意個案 A ・ 幼兒園中班'}</p><div class="mock-summary">${isMessages ? '聚焦分享可在日常情境中實踐的策略，讓家庭與教室的觀察彼此連結。' : '此處可放常用篩選、目標進度、待處理提醒或簡短操作說明。'}</div></aside></div>
+        <div class="footer-note">示意資料 ・ 點選左側功能可切換版面</div>`;
+}
+document.addEventListener('click', event => {
+    const target = event.target.closest('[data-view]');
+    if (target) render(target.dataset.view);
+});
+render('home');
+</script>
+</body>
+</html>
