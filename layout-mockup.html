@@ -168,7 +168,7 @@
     .team-role { color: var(--muted); font-size: 11px; }
     .team-status { width: 7px; height: 7px; background: #73ad94; border-radius: 50%; }
     .footer-note { color: #9aa7b3; font-size: 11px; text-align: center; margin-top: 25px; }
-    .inner-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; align-items: start; }
+    .inner-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
     .content-panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
     .content-row { padding: 14px 0; border-bottom: 1px solid #edf1f4; display: flex; justify-content: space-between; gap: 12px; }
     .content-row:last-child { border-bottom: 0; }
@@ -311,11 +311,12 @@ function render(view) {
     main.innerHTML = `
         <div class="page-heading"><div><h1>${labels[view]}</h1><div class="subheading">${modules.find(m => m.id === view)?.desc || '以個案需求為核心，留下可追蹤的團隊合作紀錄。'}</div></div><button class="primary-button">${isMessages ? '✦ AI 重點摘要' : isQuestions ? '+ 我要提問' : view === 'records' || view === 'home-log' ? '+ 新增紀錄' : view === 'calendar' ? '+ 新增行程' : view === 'iep' ? '+ 新增目標' : '＋ 新增'}</button></div>
         ${isMessages ? `<div class="mock-summary" style="margin-bottom:16px"><strong>AI 重點摘要</strong><br>團隊觀察到個案近期在家庭與班級情境都開始主動表達需求。建議延續選擇提問與等待回應的策略，並於日常作息中持續觀察。</div>` : ''}
+        ${isMessages ? `<div class="mock-summary" style="margin-bottom:16px">合作提醒：摘要協助掌握討論方向，重要策略仍請團隊共同確認。</div>` : ''}
         <div class="inner-layout"><section class="content-panel">
             ${isQuestions ? '<div class="section-heading"><h2>團隊提問</h2><span class="badge">3 則待回覆</span></div>' : ''}
             ${data.map((r, i) => `<div class="content-row"><div><strong>${r[0]}</strong><span>${r[1]}<br>${r[2]}</span></div>${isQuestions ? `<span class="badge" style="${i ? 'background:var(--teal-soft);color:var(--teal)' : ''}">${i ? '已回覆' : '待回覆'}</span>` : '<span style="color:#90a0ae">⌄</span>'}</div>`).join('')}
             ${isMessages ? '<div class="content-row"><strong>輸入訊息…</strong><button class="primary-button">送出</button></div>' : ''}
-        </section><aside class="content-panel"><div class="panel-head"><h2>${isMessages ? '合作提示' : '個案資訊'}</h2></div><p style="font-size:12px;color:var(--muted);margin:0 0 12px">${isMessages ? '摘要協助掌握討論方向，重要策略仍請團隊共同確認。' : '示意個案 A ・ 幼兒園中班'}</p><div class="mock-summary">${isMessages ? '聚焦分享可在日常情境中實踐的策略，讓家庭與教室的觀察彼此連結。' : '此處可放常用篩選、目標進度、待處理提醒或簡短操作說明。'}</div></aside></div>
+        </section></div>
         <div class="footer-note">示意資料 ・ 點選左側功能可切換版面</div>`;
 }
 document.addEventListener('click', event => {
