@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=avatar_size_fix_20260902">
+    <link rel="stylesheet" href="style.css?v=workspace_dashboard_20261201_5">
     
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
     <link rel="icon" type="image/png" href="logo.png">
@@ -17,7 +17,7 @@
         /* ========================================== */
         /* 🧩 首頁：專業整合拼圖面板 (Modern Dashboard) */
         /* ========================================== */
-        .max-w-900 { max-width: 1000px; }
+        .max-w-900 { max-width: 1160px; }
 
         /* 核心幼兒 Icon 設計 */
         .core-child-icon {
@@ -104,36 +104,27 @@
         }
         .modern-feature-card:hover .card-puzzle-watermark { opacity: 0.1; }
 
-        /* --- 主題色彩系統 (淡色背景 + 高彩度 Icon) --- */
-        /* 藍色: 治療紀錄 */
-        .theme-blue .card-icon-box { background: #EFF6FF; color: #3B82F6; }
-        .theme-blue:hover { border-color: #93C5FD; }
-        .theme-blue .card-puzzle-watermark { filter: invert(45%) sepia(98%) saturate(1814%) hue-rotate(205deg) brightness(101%) contrast(96%); }
+        /* --- 主題色彩系統：低彩度藍灰 --- */
+        .theme-blue .card-icon-box,
+        .theme-green .card-icon-box,
+        .theme-purple .card-icon-box,
+        .theme-orange .card-icon-box,
+        .theme-red .card-icon-box,
+        .theme-cyan .card-icon-box { background: #EEF2F4; color: #687F8F; }
 
-        /* 綠色: IEP資料 */
-        .theme-green .card-icon-box { background: #F0FDF4; color: #10B981; }
-        .theme-green:hover { border-color: #86EFAC; }
-        .theme-green .card-puzzle-watermark { filter: invert(56%) sepia(61%) saturate(481%) hue-rotate(113deg) brightness(97%) contrast(92%); }
+        .theme-blue:hover,
+        .theme-green:hover,
+        .theme-purple:hover,
+        .theme-orange:hover,
+        .theme-red:hover,
+        .theme-cyan:hover { border-color: #C4D0D7; }
 
-        /* 紫色: 留言板 */
-        .theme-purple .card-icon-box { background: #F5F3FF; color: #8B5CF6; }
-        .theme-purple:hover { border-color: #C4B5FD; }
-        .theme-purple .card-puzzle-watermark { filter: invert(47%) sepia(87%) saturate(1313%) hue-rotate(231deg) brightness(98%) contrast(93%); }
-
-        /* 橘色: 行事曆 */
-        .theme-orange .card-icon-box { background: #FFFBEB; color: #F59E0B; }
-        .theme-orange:hover { border-color: #FCD34D; }
-        .theme-orange .card-puzzle-watermark { filter: invert(66%) sepia(83%) saturate(1308%) hue-rotate(352deg) brightness(101%) contrast(94%); }
-
-        /* 紅色: 居家表現 */
-        .theme-red .card-icon-box { background: #FEF2F2; color: #EF4444; }
-        .theme-red:hover { border-color: #FCA5A5; }
-        .theme-red .card-puzzle-watermark { filter: invert(36%) sepia(94%) saturate(1514%) hue-rotate(338deg) brightness(97%) contrast(92%); }
-
-        /* 青色: 提問回覆 */
-        .theme-cyan .card-icon-box { background: #ECFEFF; color: #06B6D4; }
-        .theme-cyan:hover { border-color: #67E8F9; }
-        .theme-cyan .card-puzzle-watermark { filter: invert(56%) sepia(82%) saturate(543%) hue-rotate(145deg) brightness(96%) contrast(95%); }
+        .theme-blue .card-puzzle-watermark,
+        .theme-green .card-puzzle-watermark,
+        .theme-purple .card-puzzle-watermark,
+        .theme-orange .card-puzzle-watermark,
+        .theme-red .card-puzzle-watermark,
+        .theme-cyan .card-puzzle-watermark { filter: none; }
 
         /* 手機版適配 */
         @media (max-width: 768px) {
@@ -401,13 +392,13 @@
             line-height: 1.4;
         }
 
-        /* 沿用主題色彩系統 */
-        .theme-blue .header-icon-box   { background: #EFF6FF; color: #3B82F6; }
-        .theme-green .header-icon-box  { background: #F0FDF4; color: #10B981; }
-        .theme-purple .header-icon-box { background: #F5F3FF; color: #8B5CF6; }
-        .theme-orange .header-icon-box { background: #FFFBEB; color: #F59E0B; }
-        .theme-red .header-icon-box    { background: #FEF2F2; color: #EF4444; }
-        .theme-cyan .header-icon-box   { background: #ECFEFF; color: #06B6D4; }
+        /* 功能頁標題圖示使用一致的低彩度藍灰色 */
+        .theme-blue .header-icon-box,
+        .theme-green .header-icon-box,
+        .theme-purple .header-icon-box,
+        .theme-orange .header-icon-box,
+        .theme-red .header-icon-box,
+        .theme-cyan .header-icon-box { background: #EEF2F4; color: #687F8F; }
 
         /* 手機版適配 (自動把按鈕排到下方) */
         @media (max-width: 768px) {
@@ -421,6 +412,9 @@
 <body>
     <header id="main-nav" class="app-header d-none">
         <div class="header-left">
+            <button type="button" class="workspace-menu-btn" id="workspace-menu-btn" aria-label="開啟功能選單" aria-expanded="false" aria-controls="workspace-sidebar" onclick="toggleWorkspaceNav()">
+                <i class="fas fa-bars"></i>
+            </button>
             <div class="header-logo-icon">
                 <i class="fas fa-shapes"></i>
             </div>
@@ -529,6 +523,44 @@
         </div>
     </div>
     
+    <div id="workspace-shell" class="workspace-shell d-none">
+        <div id="workspace-backdrop" class="workspace-backdrop" onclick="closeWorkspaceNav()"></div>
+        <aside id="workspace-sidebar" class="workspace-sidebar" aria-label="平台功能導覽">
+            <div class="workspace-nav-label">個案合作空間</div>
+            <nav class="workspace-nav">
+                <button type="button" class="workspace-nav-link" data-workspace-section="dashboard" onclick="navigateWorkspace('dashboard')">
+                    <i class="fas fa-house"></i><span>首頁總覽</span>
+                </button>
+                <div class="workspace-nav-label workspace-nav-label-spaced">功能模組</div>
+                <button type="button" class="workspace-nav-link" data-workspace-section="records" onclick="navigateWorkspace('records')">
+                    <i class="fas fa-file-medical"></i><span>治療紀錄</span>
+                </button>
+                <button type="button" class="workspace-nav-link" data-workspace-section="iep" onclick="navigateWorkspace('iep')">
+                    <i class="fas fa-folder-open"></i><span>IEP 目標與檔案</span>
+                </button>
+                <button type="button" class="workspace-nav-link" data-workspace-section="messages" onclick="navigateWorkspace('messages')">
+                    <i class="fas fa-comments"></i><span>留言板</span>
+                </button>
+                <button type="button" class="workspace-nav-link" data-workspace-section="questions" onclick="navigateWorkspace('questions')">
+                    <i class="fas fa-circle-question"></i><span>提問回覆</span>
+                </button>
+                <button type="button" class="workspace-nav-link" data-workspace-section="calendar" onclick="navigateWorkspace('calendar')">
+                    <i class="fas fa-calendar-days"></i><span>行事曆</span>
+                </button>
+                <button type="button" class="workspace-nav-link" data-workspace-section="home-log" onclick="navigateWorkspace('home-log')">
+                    <i class="fas fa-house-user"></i><span>居家表現</span>
+                </button>
+                <div class="workspace-nav-label workspace-nav-label-spaced">使用說明</div>
+                <button type="button" class="workspace-nav-link" data-workspace-section="guide" onclick="navigateWorkspace('guide')">
+                    <i class="fas fa-book-open"></i><span>平台導覽與 Q&amp;A</span>
+                </button>
+            </nav>
+            <div class="workspace-sidebar-note">
+                <strong>以孩子為中心</strong>
+                讓家庭、教室與專業團隊的觀察和策略，在同一個空間中連結。
+            </div>
+        </aside>
+        <main id="workspace-content">
     <div id="dashboard-section" class="container mt-4 mb-5 px-3 animate-fade">
         
         <!-- 1. Hero & 大型抽象拼圖 (無人物，中央留白象徵整合) -->
@@ -538,15 +570,15 @@
             <!-- 右上角大型拼圖 (藍綠色系) -->
             <svg class="bg-puzzle p-top-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M90,20 L30,20 C24.5,20 20,24.5 20,30 L20,90 L35,90 A10,10 0 0,1 55,90 L90,90 L90,55 A10,10 0 0,0 90,35 Z" stroke="#3B82F6" class="bg-piece p1"/>
-                    <path d="M110,20 L170,20 C175.5,20 180,24.5 180,30 L180,90 L165,90 A10,10 0 0,0 145,90 L110,90 L110,55 A10,10 0 0,1 110,35 Z" stroke="#10B981" class="bg-piece p2"/>
+                    <path d="M90,20 L30,20 C24.5,20 20,24.5 20,30 L20,90 L35,90 A10,10 0 0,1 55,90 L90,90 L90,55 A10,10 0 0,0 90,35 Z" stroke="#718A9A" class="bg-piece p1"/>
+                    <path d="M110,20 L170,20 C175.5,20 180,24.5 180,30 L180,90 L165,90 A10,10 0 0,0 145,90 L110,90 L110,55 A10,10 0 0,1 110,35 Z" stroke="#91A39A" class="bg-piece p2"/>
                 </g>
             </svg>
             <!-- 左下角中型拼圖 (紫橘色系) -->
             <svg class="bg-puzzle p-bottom-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20,110 L20,170 C20,175.5 24.5,180 30,180 L90,180 L90,165 A10,10 0 0,1 90,145 L90,110 L55,110 A10,10 0 0,0 35,110 Z" stroke="#F59E0B" class="bg-piece p3"/>
-                    <path d="M180,110 L180,170 C180,175.5 175.5,180 170,180 L110,180 L110,165 A10,10 0 0,0 110,145 L110,110 L145,110 A10,10 0 0,1 165,110 Z" stroke="#8B5CF6" class="bg-piece p4"/>
+                    <path d="M20,110 L20,170 C20,175.5 24.5,180 30,180 L90,180 L90,165 A10,10 0 0,1 90,145 L90,110 L55,110 A10,10 0 0,0 35,110 Z" stroke="#B2A48E" class="bg-piece p3"/>
+                    <path d="M180,110 L180,170 C180,175.5 175.5,180 170,180 L110,180 L110,165 A10,10 0 0,0 110,145 L110,110 L145,110 A10,10 0 0,1 165,110 Z" stroke="#9D98A5" class="bg-piece p4"/>
                 </g>
             </svg>
         </div>
@@ -557,61 +589,68 @@
             <div class="current-case-card position-relative shadow-sm">
                 <!-- 卡片邊緣的拼圖意象裝飾線 -->
                 <div class="case-puzzle-edge"></div>
-                
-                <div class="card-body p-4">
-                    <div class="row align-items-center w-100 m-0">
-                        
-                        <!-- 1. 個案基本資料 (左側 - 佔據 5 格) -->
-                        <div class="col-12 col-md-5 d-flex align-items-center mb-4 mb-md-0 p-0">
-                            <div class="case-avatar-box me-3 flex-shrink-0">
-                                <i class="fas fa-child text-primary"></i>
+                <div class="dashboard-case-layout">
+                    <div class="dashboard-case-main">
+                        <div class="case-avatar-box flex-shrink-0">
+                            <i class="fas fa-child text-primary"></i>
+                        </div>
+                        <div class="dashboard-case-details">
+                            <div class="eyebrow"><i class="fas fa-puzzle-piece me-1"></i>目前服務個案</div>
+                            <div class="dashboard-case-title">
+                                <h2 id="display-case-name">載入中...</h2>
+                                <span class="badge bg-light text-secondary border rounded-pill px-2" id="display-case-grade">--</span>
                             </div>
-                            <div>
-                                <div class="text-secondary small fw-bold mb-1"><i class="fas fa-puzzle-piece me-1"></i>目前服務個案</div>
-                                <div class="d-flex align-items-end mb-1">
-                                    <h4 class="fw-bold mb-0 me-2 text-dark" id="display-case-name">載入中...</h4>
-                                    <span class="badge bg-light text-secondary border rounded-pill px-2" id="display-case-grade">--</span>
-                                </div>
-                                <div class="text-muted small mt-1">
-                                    <i class="fas fa-birthday-cake me-1 text-secondary"></i> 
-                                    <span id="display-case-birthday">--/--/--</span> 
-                                    <span class="ms-1 fw-bold text-primary" id="display-case-age">(--歲)</span>
-                                </div>
+                            <div class="case-desc">
+                                <i class="fas fa-birthday-cake me-1"></i>
+                                <span id="display-case-birthday">--/--/--</span>
+                                <span id="display-case-age" class="text-primary fw-bold"></span>
                             </div>
                         </div>
-
-                        <!-- 2. 近期更新動態 (中間 - 佔據 4 格) -->
-                        <div class="col-12 col-md-4 px-md-4 py-1 border-start-md border-light mb-4 mb-md-0">
-                            <!-- 加上 id="recent-updates-title" 讓 JS 可以修改標題數量 -->
-                            <div class="text-secondary small fw-bold mb-2" id="recent-updates-title">近期資訊更新 (載入中...)</div>
-                            
-                            <!-- 加上 id="recent-updates-list" 讓 JS 可以塞入最新日期 -->
-                            <div class="d-flex flex-column gap-2 small" id="recent-updates-list">
-                                <div class="text-muted"><i class="fas fa-spinner fa-spin me-2"></i>資料同步中...</div>
-                            </div>
-                        </div>
-
-                        <!-- 3. 操作按鈕 (右側：僅保留查看能力面向按鈕) -->
-                        <div class="col-12 col-md-3 text-md-end text-center p-0 mt-3 mt-md-0 d-flex justify-content-md-end justify-content-center">
-                            <!-- 所有人都能看這個檢視按鈕 -->
-                            <button class="btn rounded-pill px-3 fw-bold shadow-sm text-nowrap" onclick="openViewCaseModal()" style="color: #5A728A; border: 1px solid #5A728A; background-color: #ffffff; font-size: 0.85rem;">
-                                <i class="fas fa-search me-1"></i> 查看能力面向
-                            </button>
-                        </div>
-
                     </div>
+                    <div class="dashboard-case-tags">
+                        <span class="tag ok" id="dashboard-case-sync-status"><i class="fas fa-circle-check me-1"></i>個案資料同步中</span>
+                        <span class="tag">個案資料由教師維護</span>
+                    </div>
+                    <button type="button" class="outline-button" onclick="openViewCaseModal()">
+                        查看能力面向 <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- 3. 六大專業功能模組 (保留原有色系，淡色化設計) -->
+        <section class="dashboard-stats" aria-label="個案近期摘要">
+            <button type="button" class="dashboard-stat dashboard-stat-blue role-only" data-allow="teacher therapist" onclick="showSection('records')">
+                <span class="dashboard-stat-icon"><i class="fas fa-file-medical"></i></span>
+                <span class="dashboard-stat-copy">
+                    <span class="dashboard-stat-label">近 30 日治療紀錄</span>
+                    <span class="dashboard-stat-value"><span id="dashboard-record-count">--</span><small id="dashboard-record-caption">資料同步中...</small></span>
+                </span>
+            </button>
+            <button type="button" class="dashboard-stat dashboard-stat-rose" onclick="showSection('questions')">
+                <span class="dashboard-stat-icon"><i class="fas fa-circle-question"></i></span>
+                <span class="dashboard-stat-copy">
+                    <span class="dashboard-stat-label">待回覆提問</span>
+                    <span class="dashboard-stat-value"><span id="dashboard-question-count">--</span><small id="dashboard-question-caption">資料同步中...</small></span>
+                </span>
+            </button>
+            <button type="button" class="dashboard-stat dashboard-stat-orange" onclick="showSection('calendar')">
+                <span class="dashboard-stat-icon"><i class="fas fa-calendar-days"></i></span>
+                <span class="dashboard-stat-copy">
+                    <span class="dashboard-stat-label">下一個行程</span>
+                    <span class="dashboard-stat-value"><span id="dashboard-next-event-date">--</span><small id="dashboard-next-event-title">資料同步中...</small></span>
+                </span>
+            </button>
+        </section>
+
+        <!-- 六大專業功能模組 -->
         <div class="system-modules-section max-w-900 mx-auto">
-            <h6 class="fw-bold text-secondary mb-4 ps-2 border-start border-3 border-primary" style="letter-spacing: 1px;">
-                團隊溝通與專業資訊
-            </h6>
+            <div class="dashboard-section-heading">
+                <h2>團隊合作功能</h2>
+                <span>依照日常工作情境快速進入</span>
+            </div>
             <div class="row g-4">
                 <!-- 治療紀錄 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-blue" onclick="showSection('records')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-file-medical"></i></div>
@@ -621,7 +660,7 @@
                 </div>
                 
                 <!-- IEP 資料 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-green" onclick="showSection('iep')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-folder-open"></i></div>
@@ -631,7 +670,7 @@
                 </div>
 
                 <!-- 留言板 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-purple" onclick="showSection('messages')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-comments"></i></div>
@@ -641,7 +680,7 @@
                 </div>
 
                 <!-- 行事曆 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-orange" onclick="showSection('calendar')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-calendar-alt"></i></div>
@@ -651,7 +690,7 @@
                 </div>
 
                 <!-- 居家表現 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-red" onclick="showSection('home-log')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-home"></i></div>
@@ -661,7 +700,7 @@
                 </div>
 
                 <!-- 提問回覆 -->
-                <div class="col-lg-4 col-md-6 col-12">
+                <div class="col-6 col-lg-4">
                     <div class="modern-feature-card theme-cyan" onclick="showSection('questions')">
                         <div class="card-puzzle-watermark"></div>
                         <div class="card-icon-box"><i class="fas fa-question-circle"></i></div>
@@ -669,16 +708,41 @@
                         <p class="card-desc">諮詢與團隊成員回覆</p>
                     </div>
                 </div>
-                <!-- 🌟 重新定位：高質感平台導覽按鈕 (對齊最左側) -->
-                <div class="col-12 mt-4 pt-2">
-                    <button class="btn-platform-guide" onclick="showSection('guide')">
-                        <i class="fas fa-question-circle"></i>
-                        <span>平台導覽與 Q&A</span>
-                    </button>
+            </div>
+        </div>
+
+        <section class="dashboard-lower-grid">
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-heading">
+                    <h2>近期動態</h2>
+                    <span id="recent-updates-title" class="dashboard-panel-count">資料同步中...</span>
+                </div>
+                <div id="recent-updates-list" class="dashboard-activity-list" aria-live="polite">
+                    <div class="dashboard-empty-state"><i class="fas fa-spinner fa-spin me-2"></i>正在同步最新資訊...</div>
                 </div>
             </div>
-
-        </div>
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-heading">
+                    <h2>合作角色</h2>
+                    <button type="button" class="dashboard-text-link" onclick="showSection('messages')">前往留言板 <i class="fas fa-arrow-right ms-1"></i></button>
+                </div>
+                <div class="dashboard-team-list">
+                    <div class="dashboard-team-row">
+                        <span class="dashboard-team-avatar dashboard-team-blue"><i class="fas fa-chalkboard-user"></i></span>
+                        <span class="dashboard-team-copy"><strong>教師</strong><small>課堂觀察與 IEP 目標</small></span>
+                    </div>
+                    <div class="dashboard-team-row">
+                        <span class="dashboard-team-avatar dashboard-team-green"><i class="fas fa-user-doctor"></i></span>
+                        <span class="dashboard-team-copy"><strong>治療師</strong><small>專業評估與介入建議</small></span>
+                    </div>
+                    <div class="dashboard-team-row">
+                        <span class="dashboard-team-avatar dashboard-team-rose"><i class="fas fa-house-user"></i></span>
+                        <span class="dashboard-team-copy"><strong>家長</strong><small>居家觀察與家庭回饋</small></span>
+                    </div>
+                </div>
+                <p class="dashboard-team-note">透過留言板與提問回覆，讓不同情境的觀察彼此連結。</p>
+            </div>
+        </section>
     </div>
 
     <div id="content-area">
@@ -705,6 +769,13 @@
                     </div>
                 </div>
                 <div id="record-list" class="list-group list-group-flush"></div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>目前服務個案</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>在此查看課程表現、階段性評估與團隊提供的日常建議。</p>
+                    <button type="button" class="feature-context-link" onclick="openViewCaseModal()">查看能力面向 <i class="fas fa-arrow-right"></i></button>
+                </aside>
             </div>
 
             <div id="section-iep" class="d-none animate-fade">
@@ -719,6 +790,7 @@
                     </div>
                 </div>
 
+                <div class="iep-content-column">
                 <!-- IEP 目標與具體作法區塊 -->
                 <div class="mb-5 mt-4">
                     <div class="d-flex justify-content-between align-items-center mb-3 px-2">
@@ -744,6 +816,14 @@
                     </div>
                     <div id="iep-list" class="row g-4"></div>
                 </div>
+                </div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>目前服務個案</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>目標與策略由團隊共同追蹤，方便對照孩子在不同情境中的學習表現。</p>
+                    <button type="button" class="feature-context-link" onclick="openViewCaseModal()">查看能力面向 <i class="fas fa-arrow-right"></i></button>
+                </aside>
             </div>
 
             <div id="section-messages" class="d-none animate-fade">
@@ -765,7 +845,7 @@
                     <h5 class="fw-bold text-primary mb-2"><i class="fas fa-robot me-2"></i>AI 重點摘要</h5>
                     <div id="ai-summary-content" class="text-dark" style="white-space: pre-line; line-height: 1.7;"></div>
                 </div>
-                <div class="chat-container mb-4" style="height: 500px;">
+                <div class="chat-container mb-4">
                     <div id="chat-box" class="chat-box p-3"></div>
                 </div>
                 <div class="input-group">
@@ -774,6 +854,12 @@
                         <i class="fas fa-paper-plane"></i>
                     </button>
                 </div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>合作提醒</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>AI 摘要協助掌握討論方向；涉及服務策略時，請由團隊成員共同確認。</p>
+                </aside>
             </div>
 
             <div id="section-questions" class="d-none animate-fade">
@@ -792,6 +878,13 @@
                     </div>
                 </div>
                 <div id="questions-list" class="d-flex flex-column gap-4 pb-5"></div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>目前服務個案</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>可在提問卡片中查看回覆對象與處理狀態，讓跨專業討論有跡可循。</p>
+                    <button type="button" class="feature-context-link" onclick="openViewCaseModal()">查看能力面向 <i class="fas fa-arrow-right"></i></button>
+                </aside>
             </div>
 
             <div id="section-calendar" class="d-none animate-fade">
@@ -808,6 +901,13 @@
                     </div>
                 </div>
                 <div id="calendar"></div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>目前服務個案</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>在行事曆查看團隊會議、治療時間與其他重要安排。</p>
+                    <button type="button" class="feature-context-link" onclick="openViewCaseModal()">查看能力面向 <i class="fas fa-arrow-right"></i></button>
+                </aside>
             </div>
 
             <div id="section-home-log" class="d-none animate-fade">
@@ -828,6 +928,13 @@
                 
                 <div id="home-log-feed" class="d-flex flex-column gap-4">
                 </div>
+                <aside class="feature-context-panel">
+                    <h5><i class="fas fa-child me-2"></i>目前服務個案</h5>
+                    <strong class="feature-case-name">載入中...</strong>
+                    <span class="feature-case-grade">個案資料同步中</span>
+                    <p>家庭日常觀察可補充教室紀錄，並透過回饋讓團隊掌握孩子在不同情境的表現。</p>
+                    <button type="button" class="feature-context-link" onclick="openViewCaseModal()">查看能力面向 <i class="fas fa-arrow-right"></i></button>
+                </aside>
             </div>
 
             <!-- 🌟 第 7 個功能版塊：平台操作導覽 (Dark Editorial Workspace) -->
@@ -1049,6 +1156,8 @@
                 </div>
             </div>
         </div>
+    </div>
+        </main>
     </div>
 
     <div class="modal fade" id="therapyRecordModal" tabindex="-1" aria-hidden="true">
@@ -1284,7 +1393,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
-    <script src="client.js?v=XXX"></script>
+    <script src="client.js?v=workspace_dashboard_20261201_5"></script>
     <!-- 新增 IEP 目標視窗 -->
     <div class="modal fade" id="iepGoalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">

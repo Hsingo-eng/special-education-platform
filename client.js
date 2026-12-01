@@ -262,6 +262,9 @@ if (typeof io !== 'undefined') {
 
 document.addEventListener("DOMContentLoaded", async () => {
     renderNotificationList();
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeWorkspaceNav();
+    });
 
     const emptyState = document.getElementById('empty-state');
     if (emptyState) emptyState.remove();
@@ -338,8 +341,13 @@ function updateUI(user) {
     document.getElementById("nav-user-info").innerText = `${roleName} | ${user.username}`;
     document.getElementById("header-user-avatar").src = avatarSrc;
 
+    const dashboardStats = document.querySelector('.dashboard-stats');
+    if (dashboardStats) dashboardStats.dataset.role = user.role;
+
     const header = document.getElementById("main-nav");
     if (header) header.classList.remove("d-none");
+    const workspace = document.getElementById("workspace-shell");
+    if (workspace) workspace.classList.remove("d-none");
 
     document.querySelectorAll(".role-restricted").forEach(el => {
         const deny = (el.getAttribute("data-deny") || "")
@@ -411,7 +419,44 @@ function showSection(sectionId) {
     executeShowSection(sectionId);
 }
 
+function updateWorkspaceNav(sectionId) {
+    document.querySelectorAll('[data-workspace-section]').forEach(button => {
+        const isActive = button.dataset.workspaceSection === sectionId;
+        button.classList.toggle('active', isActive);
+        if (isActive) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+    });
+}
+
+function closeWorkspaceNav() {
+    const sidebar = document.getElementById('workspace-sidebar');
+    const backdrop = document.getElementById('workspace-backdrop');
+    const menuButton = document.getElementById('workspace-menu-btn');
+    if (sidebar) sidebar.classList.remove('is-open');
+    if (backdrop) backdrop.classList.remove('is-visible');
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('workspace-nav-open');
+}
+
+function toggleWorkspaceNav() {
+    const sidebar = document.getElementById('workspace-sidebar');
+    const backdrop = document.getElementById('workspace-backdrop');
+    const menuButton = document.getElementById('workspace-menu-btn');
+    if (!sidebar) return;
+
+    const isOpen = sidebar.classList.toggle('is-open');
+    if (backdrop) backdrop.classList.toggle('is-visible', isOpen);
+    if (menuButton) menuButton.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('workspace-nav-open', isOpen);
+}
+
+function navigateWorkspace(sectionId) {
+    closeWorkspaceNav();
+    showSection(sectionId);
+}
+
 function executeShowSection(sectionId) {
+    updateWorkspaceNav(sectionId);
     APP_SECTIONS.forEach(id => {
         const el = getSectionElement(id);
         if (el) el.classList.add('d-none');
@@ -460,12 +505,22 @@ function calculateAge(birthdayString) {
 async function loadCaseInfo() {
     try {
         const res = await apiRequest(`${API_URL}/api/case_info`);
+        if (!res.ok) throw new Error(`載入個案資料失敗 (${res.status})`);
         const json = await res.json();
         const caseData = json.data;
+        if (!caseData) throw new Error('個案資料格式不正確');
 
         // 1. 首頁卡片
         if (document.getElementById('display-case-name')) document.getElementById('display-case-name').innerText = caseData.name || "未設定";
         if (document.getElementById('display-case-grade')) document.getElementById('display-case-grade').innerText = caseData.grade || "-";
+        const syncStatus = document.getElementById('dashboard-case-sync-status');
+        if (syncStatus) syncStatus.innerHTML = '<i class="fas fa-circle-check me-1"></i>個案資料已同步';
+        document.querySelectorAll('.feature-case-name').forEach(el => {
+            el.innerText = caseData.name || "未設定";
+        });
+        document.querySelectorAll('.feature-case-grade').forEach(el => {
+            el.innerText = caseData.grade || "年級未設定";
+        });
         
         if (caseData.birthday) {
             if (document.getElementById('display-case-birthday')) document.getElementById('display-case-birthday').innerText = caseData.birthday.replace(/-/g, '/');
@@ -495,6 +550,16 @@ async function loadCaseInfo() {
         
     } catch (err) {
         console.error("載入個案資料失敗", err);
+        const caseName = document.getElementById('display-case-name');
+        const syncStatus = document.getElementById('dashboard-case-sync-status');
+        if (caseName) caseName.innerText = '個案資料暫時無法載入';
+        if (syncStatus) syncStatus.innerHTML = '<i class="fas fa-triangle-exclamation me-1"></i>個案資料載入失敗';
+        document.querySelectorAll('.feature-case-name').forEach(el => {
+            el.innerText = "個案資料暫時無法載入";
+        });
+        document.querySelectorAll('.feature-case-grade').forEach(el => {
+            el.innerText = "";
+        });
     }
 }
 
@@ -2510,15 +2575,32 @@ async function submitIepStrategy(goalId) {
     }
 }
 
-// 🌟 動態載入首頁「近期資訊更新」 (強化除錯版)
-// 🌟 動態載入首頁「近期資訊更新」 (全模組支援 + 只顯示最新 3 筆)
+// 載入首頁的近期動態與即時摘要數字。
 async function loadRecentUpdates() {
     const listEl = document.getElementById('recent-updates-list');
     const titleEl = document.getElementById('recent-updates-title');
     if (!listEl || !titleEl) return;
 
+    const setMetric = (valueId, captionId, value, caption) => {
+        const valueEl = document.getElementById(valueId);
+        const captionEl = document.getElementById(captionId);
+        if (valueEl) valueEl.innerText = value;
+        if (captionEl) captionEl.innerText = caption;
+    };
+    const parseDate = value => {
+        if (!value) return null;
+        const text = String(value).trim();
+        const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(text) ? `${text}T00:00:00` : text);
+        return Number.isNaN(date.getTime()) ? null : date;
+    };
+    const renderUnavailable = caption => {
+        setMetric('dashboard-record-count', 'dashboard-record-caption', '—', caption);
+        setMetric('dashboard-question-count', 'dashboard-question-caption', '—', caption);
+        setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', caption);
+    };
+
     try {
-        // 1. 同時向後端索取 6 大模組的資料
+        // A 403 from the records endpoint is expected for parent accounts.
         const [recordsRes, homeLogsRes, messagesRes, questionsRes, iepRes, calendarRes] = await Promise.all([
             apiRequest(`${API_URL}/api/records`),
             apiRequest(`${API_URL}/api/home_logs`),
@@ -2527,72 +2609,107 @@ async function loadRecentUpdates() {
             apiRequest(`${API_URL}/api/iep_goals`), // IEP 以目標更新為主
             apiRequest(`${API_URL}/api/calendar`)
         ]);
-        
-        let updates = [];
 
-        // 2. 建立輔助函式：安全地找出該模組「最新的一筆」日期
-        const extractLatest = async (response, dateFields, typeName, colorHex) => {
-            if (!response.ok) return;
-            const json = await response.json();
-            if (!json.data || json.data.length === 0) return;
+        const endpoints = [
+            { response: recordsRes, key: 'records', fields: ['date', 'timestamp'], type: '治療紀錄', section: 'records', icon: 'fa-file-medical' },
+            { response: homeLogsRes, key: 'homeLogs', fields: ['datetime', 'date'], type: '居家表現', section: 'home-log', icon: 'fa-house-heart' },
+            { response: messagesRes, key: 'messages', fields: ['timestamp', 'date'], type: '留言板', section: 'messages', icon: 'fa-comments' },
+            { response: questionsRes, key: 'questions', fields: ['date', 'timestamp'], type: '提問回覆', section: 'questions', icon: 'fa-circle-question' },
+            { response: iepRes, key: 'iep', fields: ['date', 'updated_at'], type: 'IEP 資料', section: 'iep', icon: 'fa-bullseye' },
+            { response: calendarRes, key: 'calendar', fields: ['start', 'date'], type: '行事曆', section: 'calendar', icon: 'fa-calendar-days' }
+        ];
+        const dataByKey = {};
+        const updates = [];
 
-            // 比對陣列中每一筆資料的時間
-            const latestItem = json.data.reduce((latest, current) => {
-                const curDate = new Date(current[dateFields[0]] || current[dateFields[1]]);
-                const latDate = new Date(latest[dateFields[0]] || latest[dateFields[1]]);
-                return curDate > latDate ? current : latest;
-            }, json.data[0]);
-
-            const finalDateStr = latestItem[dateFields[0]] || latestItem[dateFields[1]];
-            const dateObj = new Date(finalDateStr);
-
-            if (!isNaN(dateObj.getTime())) {
-                updates.push({
-                    type: typeName,
-                    date: dateObj,
-                    color: colorHex
-                });
+        for (const endpoint of endpoints) {
+            if (!endpoint.response.ok) {
+                dataByKey[endpoint.key] = null;
+                continue;
             }
-        };
+            const json = await endpoint.response.json();
+            const items = Array.isArray(json.data) ? json.data : null;
+            dataByKey[endpoint.key] = items;
+            if (!items || items.length === 0) continue;
 
-        // 3. 依序解析各模組資料，並配對專屬的 UI 主題色
-        await extractLatest(recordsRes, ['date', 'timestamp'], '治療紀錄', '#3B82F6');   // 藍
-        await extractLatest(homeLogsRes, ['datetime', 'date'], '居家表現', '#EF4444');   // 紅
-        await extractLatest(messagesRes, ['timestamp', 'date'], '留言板', '#8B5CF6');    // 紫
-        await extractLatest(questionsRes, ['date', 'timestamp'], '提問回覆', '#06B6D4'); // 青
-        await extractLatest(iepRes, ['date', 'updated_at'], 'IEP 資料', '#10B981');      // 綠
-        await extractLatest(calendarRes, ['start', 'date'], '行事曆', '#F59E0B');        // 橘
+            const latest = items
+                .map(item => ({
+                    date: parseDate(endpoint.fields.map(field => item[field]).find(Boolean)),
+                    item
+                }))
+                .filter(entry => entry.date)
+                .sort((a, b) => b.date - a.date)[0];
 
-        // 4. 將全站 6 個模組的最新日期放在一起，進行大排序 (最新的在最上面)
+            if (latest) updates.push({ ...endpoint, date: latest.date });
+        }
+
+        const now = new Date();
+        const cutoff = new Date(now);
+        cutoff.setDate(cutoff.getDate() - 29);
+        cutoff.setHours(0, 0, 0, 0);
+        if (Array.isArray(dataByKey.records)) {
+            const count = dataByKey.records.filter(item => {
+                const date = parseDate(item.date || item.timestamp);
+                return date && date >= cutoff && date <= now;
+            }).length;
+            setMetric('dashboard-record-count', 'dashboard-record-caption', String(count), '近 30 日');
+        } else {
+            setMetric('dashboard-record-count', 'dashboard-record-caption', '—', '目前無法讀取');
+        }
+
+        if (Array.isArray(dataByKey.questions)) {
+            const pendingCount = dataByKey.questions.filter(item => !String(item.reply || '').trim()).length;
+            setMetric('dashboard-question-count', 'dashboard-question-caption', String(pendingCount), '尚未回覆');
+        } else {
+            setMetric('dashboard-question-count', 'dashboard-question-caption', '—', '目前無法讀取');
+        }
+
+        if (Array.isArray(dataByKey.calendar)) {
+            const nextEvent = dataByKey.calendar
+                .map(item => ({ item, date: parseDate(item.start || item.date) }))
+                .filter(entry => entry.date && entry.date >= now)
+                .sort((a, b) => a.date - b.date)[0];
+            if (nextEvent) {
+                setMetric(
+                    'dashboard-next-event-date',
+                    'dashboard-next-event-title',
+                    new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric' }).format(nextEvent.date),
+                    nextEvent.item.title || '行事曆活動'
+                );
+            } else {
+                setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', '尚無近期行程');
+            }
+        } else {
+            setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', '目前無法讀取');
+        }
+
         updates.sort((a, b) => b.date - a.date);
-
-        // 🟢 5. 關鍵指令：只切下陣列中的前 3 筆資料
         const top3Updates = updates.slice(0, 3);
 
-        // 6. 渲染畫面
         if (top3Updates.length === 0) {
-            titleEl.innerText = '近期資訊更新 (0)';
-            listEl.innerHTML = '<div class="text-muted small">尚無最新動態資料</div>';
+            titleEl.innerText = '0 個功能有更新';
+            listEl.innerHTML = '<div class="dashboard-empty-state"><i class="fas fa-inbox"></i><span>目前尚無近期動態</span></div>';
             return;
         }
 
-        titleEl.innerText = `近期資訊更新 (${top3Updates.length})`;
+        titleEl.innerText = `${top3Updates.length} 個功能有更新`;
         listEl.innerHTML = top3Updates.map(u => {
             const m = (u.date.getMonth() + 1).toString().padStart(2, '0');
             const d = u.date.getDate().toString().padStart(2, '0');
+            const timestamp = u.date.toISOString();
             return `
-                <div class="d-flex align-items-center text-dark mb-2">
-                    <span class="status-dot shadow-sm me-2" style="background-color: ${u.color}; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span> 
-                    <span class="fw-bold" style="color: #475569;">${u.type}</span>
-                    <span class="text-muted ms-auto ps-3 fw-bold" style="font-family: var(--font-mono); font-size: 0.85rem;">${m}/${d}</span>
-                </div>
+                <button type="button" class="dashboard-activity-row" onclick="showSection('${u.section}')">
+                    <span class="dashboard-activity-icon"><i class="fas ${u.icon}"></i></span>
+                    <span class="dashboard-activity-copy"><strong>${u.type}</strong><small>查看最近資料</small></span>
+                    <time datetime="${timestamp}">${m}/${d}</time>
+                    <i class="fas fa-chevron-right dashboard-activity-chevron"></i>
+                </button>
             `;
         }).join('');
-
     } catch (error) {
         console.error("載入近期動態失敗:", error);
-        titleEl.innerText = '近期資訊更新 (錯誤)';
-        listEl.innerHTML = '<div class="text-danger small">資料載入失敗，請重整頁面</div>';
+        renderUnavailable('資料載入失敗');
+        titleEl.innerText = '資料載入失敗';
+        listEl.innerHTML = '<div class="dashboard-empty-state dashboard-error-state"><i class="fas fa-triangle-exclamation"></i><span>無法載入近期動態，請稍後再試</span></div>';
     }
 }
 
