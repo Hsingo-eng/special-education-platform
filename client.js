@@ -515,13 +515,6 @@ async function loadCaseInfo() {
         if (document.getElementById('display-case-grade')) document.getElementById('display-case-grade').innerText = caseData.grade || "-";
         const syncStatus = document.getElementById('dashboard-case-sync-status');
         if (syncStatus) syncStatus.innerHTML = '<i class="fas fa-circle-check me-1"></i>個案資料已同步';
-        document.querySelectorAll('.feature-case-name').forEach(el => {
-            el.innerText = caseData.name || "未設定";
-        });
-        document.querySelectorAll('.feature-case-grade').forEach(el => {
-            el.innerText = caseData.grade || "年級未設定";
-        });
-        
         if (caseData.birthday) {
             if (document.getElementById('display-case-birthday')) document.getElementById('display-case-birthday').innerText = caseData.birthday.replace(/-/g, '/');
             if (document.getElementById('display-case-age')) document.getElementById('display-case-age').innerText = `(${calculateAge(caseData.birthday)}歲)`;
@@ -554,12 +547,6 @@ async function loadCaseInfo() {
         const syncStatus = document.getElementById('dashboard-case-sync-status');
         if (caseName) caseName.innerText = '個案資料暫時無法載入';
         if (syncStatus) syncStatus.innerHTML = '<i class="fas fa-triangle-exclamation me-1"></i>個案資料載入失敗';
-        document.querySelectorAll('.feature-case-name').forEach(el => {
-            el.innerText = "個案資料暫時無法載入";
-        });
-        document.querySelectorAll('.feature-case-grade').forEach(el => {
-            el.innerText = "";
-        });
     }
 }
 

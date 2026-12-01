@@ -1989,66 +1989,6 @@ textarea::placeholder {
     display: none;
 }
 
-.feature-context-panel {
-    align-self: start;
-    padding: 18px;
-    border: 1px solid #E7EDF2;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 8px 24px rgba(34, 57, 78, .045);
-}
-
-.feature-context-panel h5 {
-    margin: 0 0 14px;
-    color: #52677B;
-    font-size: .94rem;
-    font-weight: 700;
-}
-
-.feature-context-panel h5 i {
-    color: #6487A5;
-}
-
-.feature-context-panel > strong,
-.feature-context-panel > span {
-    display: block;
-}
-
-.feature-context-panel > strong {
-    color: #203449;
-    font-size: 1rem;
-}
-
-.feature-context-panel > span {
-    margin-top: 2px;
-    color: #748397;
-    font-size: .8rem;
-}
-
-.feature-context-panel p {
-    margin: 14px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid #EDF1F4;
-    color: #748397;
-    font-size: .8rem;
-    line-height: 1.7;
-}
-
-.feature-context-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 14px;
-    padding: 9px 0 0;
-    border: 0;
-    background: transparent;
-    color: #527DA2;
-    font-size: .8rem;
-    font-weight: 700;
-    text-align: left;
-}
-
 #section-records:not(.d-none),
 #section-iep:not(.d-none),
 #section-messages:not(.d-none),
@@ -2056,8 +1996,7 @@ textarea::placeholder {
 #section-calendar:not(.d-none),
 #section-home-log:not(.d-none) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    column-gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
 }
 
@@ -2085,15 +2024,6 @@ textarea::placeholder {
     min-width: 0;
 }
 
-#section-records > .feature-context-panel,
-#section-iep > .feature-context-panel,
-#section-questions > .feature-context-panel,
-#section-calendar > .feature-context-panel,
-#section-home-log > .feature-context-panel {
-    grid-column: 2;
-    grid-row: 3;
-}
-
 #section-messages > #ai-summary-box,
 #section-messages > .chat-container,
 #section-messages > .input-group {
@@ -2101,9 +2031,25 @@ textarea::placeholder {
     min-width: 0;
 }
 
-#section-messages > .feature-context-panel {
-    grid-column: 2;
-    grid-row: 3 / span 3;
+#section-messages > .message-guidance-note {
+    display: flex;
+    grid-column: 1;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px 15px;
+    border: 1px solid #E1E9ED;
+    border-left: 3px solid #8AA0AE;
+    border-radius: 10px;
+    background: #F7F9FA;
+    color: #647988;
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+#section-messages > .message-guidance-note i {
+    margin-top: 2px;
+    color: #718A9A;
 }
 
 #section-messages > #ai-summary-box {
@@ -2129,19 +2075,6 @@ textarea::placeholder {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    #section-records > .feature-context-panel,
-    #section-iep > .feature-context-panel,
-    #section-messages > .feature-context-panel,
-    #section-questions > .feature-context-panel,
-    #section-calendar > .feature-context-panel,
-    #section-home-log > .feature-context-panel {
-        grid-column: 1;
-        grid-row: auto;
-    }
-
-    #section-messages > .feature-context-panel {
-        grid-row: auto;
-    }
 }
 
 @media (max-width: 767.98px) {
@@ -2231,14 +2164,6 @@ textarea::placeholder {
         row-gap: 14px;
     }
 
-    #section-records > .feature-context-panel,
-    #section-iep > .feature-context-panel,
-    #section-messages > .feature-context-panel,
-    #section-questions > .feature-context-panel,
-    #section-calendar > .feature-context-panel,
-    #section-home-log > .feature-context-panel {
-        margin-bottom: 4px;
-    }
 }
 
 @media (max-width: 390px) {
