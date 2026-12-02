@@ -110,18 +110,6 @@
         white-space: nowrap; border: 1px solid #d6e1ea; border-radius: 9px; padding: 9px 13px;
         color: #4b6f90; background: white; font-weight: 700; cursor: pointer;
     }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 29px; }
-    .stat {
-        background: white; border: 1px solid var(--line); border-radius: 13px; padding: 16px 18px;
-        display: flex; align-items: center; gap: 13px; box-shadow: var(--shadow);
-    }
-    .stat-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; font-size: 18px; }
-    .stat-icon.blue { background: var(--blue-soft); color: var(--blue); }
-    .stat-icon.rose { background: var(--rose-soft); color: var(--rose); }
-    .stat-icon.orange { background: var(--orange-soft); color: var(--orange); }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-value { font-weight: 800; font-size: 18px; line-height: 1.35; }
-    .stat-value small { color: var(--muted); font-weight: 500; font-size: 12px; }
     .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 0 13px; }
     h2 { font-size: 17px; margin: 0; }
     .section-hint { color: var(--muted); font-size: 12px; }
@@ -203,11 +191,6 @@
         .case-name { font-size: 17px; }
         .case-tags { width: 100%; padding-left: 61px; }
         .outline-button { margin-left: 61px; }
-        .stats { gap: 8px; }
-        .stat { display: block; padding: 12px 10px; }
-        .stat-icon { width: 32px; height: 32px; margin-bottom: 7px; }
-        .stat-value { font-size: 16px; }
-        .stat-value small { display: block; }
         .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         .module-card { padding: 13px; min-height: 132px; }
         .module-card h3 { font-size: 13px; }
@@ -218,9 +201,6 @@
     }
     @media (max-width: 390px) {
         .module-grid { grid-template-columns: 1fr; }
-        .stats { grid-template-columns: 1fr; }
-        .stat { display: flex; align-items: center; }
-        .stat-icon { margin: 0; }
     }
 </style>
 </head>
@@ -271,11 +251,6 @@ const home = () => `
         <div class="case-main"><div class="case-avatar">♧</div><div><div class="eyebrow">目前服務個案</div><div class="case-name">示意個案 A</div><div class="case-desc">幼兒園中班 ・ 個案資料由教師維護</div></div></div>
         <div class="case-tags"><span class="tag ok">● 團隊合作中</span><span class="tag">能力觀察已更新</span></div>
         <button class="outline-button" data-view="iep">查看能力與目標　→</button>
-    </section>
-    <section class="stats">
-        <div class="stat"><div class="stat-icon blue">▤</div><div><div class="stat-label">近期治療紀錄</div><div class="stat-value">2 <small>筆新紀錄</small></div></div></div>
-        <div class="stat"><div class="stat-icon rose">？</div><div><div class="stat-label">需要留意</div><div class="stat-value">3 <small>則待回覆提問</small></div></div></div>
-        <div class="stat"><div class="stat-icon orange">▦</div><div><div class="stat-label">下一個行程</div><div class="stat-value">9/18 <small>語言治療</small></div></div></div>
     </section>
     <div class="section-heading"><h2>團隊合作功能</h2><span class="section-hint">依照日常工作情境快速進入</span></div>
     <section class="module-grid">${modules.map(m => `<article class="module-card ${m.color}" data-view="${m.id}"><div class="module-top"><div class="module-icon">${m.icon}</div><span class="module-arrow">↗</span></div><h3>${m.title}</h3><p>${m.desc}</p></article>`).join('')}</section>
