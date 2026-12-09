@@ -2579,3 +2579,168 @@ textarea::placeholder {
         display: none;
     }
 }
+
+/* Functional page typography and color refinement */
+#section-records,
+#section-iep,
+#section-messages,
+#section-questions,
+#section-calendar,
+#section-home-log {
+    color: #40586A;
+}
+
+#section-records > .page-header-card,
+#section-iep > .page-header-card,
+#section-messages > .page-header-card,
+#section-questions > .page-header-card,
+#section-calendar > .page-header-card,
+#section-home-log > .page-header-card {
+    border: 1px solid #D7E5ED;
+    border-radius: 16px;
+    background: #EAF2F8;
+    box-shadow: 0 4px 14px rgba(60, 89, 108, .05);
+}
+
+#section-records .page-header-card .header-icon-box,
+#section-iep .page-header-card .header-icon-box,
+#section-messages .page-header-card .header-icon-box,
+#section-questions .page-header-card .header-icon-box,
+#section-calendar .page-header-card .header-icon-box,
+#section-home-log .page-header-card .header-icon-box {
+    background-color: #DDEAF3;
+    color: #557F9D;
+}
+
+#section-records .page-header-card .header-title,
+#section-iep .page-header-card .header-title,
+#section-messages .page-header-card .header-title,
+#section-questions .page-header-card .header-title,
+#section-calendar .page-header-card .header-title,
+#section-home-log .page-header-card .header-title {
+    color: #2D4D64;
+    font-size: 1.2rem;
+}
+
+#section-records .page-header-card .header-desc,
+#section-iep .page-header-card .header-desc,
+#section-messages .page-header-card .header-desc,
+#section-questions .page-header-card .header-desc,
+#section-calendar .page-header-card .header-desc,
+#section-home-log .page-header-card .header-desc {
+    color: #6E8799;
+    font-size: .9rem;
+}
+
+#section-records .page-header-card .btn-success,
+#section-iep .page-header-card .btn-success,
+#section-iep .iep-content-column .btn-outline-success,
+#section-messages .page-header-card .btn-outline-primary,
+#section-messages .input-group .btn-primary,
+#section-questions .page-header-card .btn-info,
+#section-home-log .page-header-card .btn-primary {
+    border-color: #5D8FB5;
+    background-color: #5D8FB5;
+    color: #fff;
+}
+
+#section-records .page-header-card .btn-success:hover,
+#section-iep .page-header-card .btn-success:hover,
+#section-iep .iep-content-column .btn-outline-success:hover,
+#section-messages .page-header-card .btn-outline-primary:hover,
+#section-messages .input-group .btn-primary:hover,
+#section-questions .page-header-card .btn-info:hover,
+#section-home-log .page-header-card .btn-primary:hover {
+    border-color: #4B7D9F;
+    background-color: #4B7D9F;
+    color: #fff;
+}
+
+#record-list .card-header {
+    border-bottom: 0;
+    background-color: #5D8FB5 !important;
+    color: #fff;
+    font-size: .98rem;
+}
+
+#record-list .card-header .badge {
+    color: #557F9D !important;
+    font-size: .88rem !important;
+}
+
+#record-list .card-body .small {
+    color: #708493 !important;
+    font-size: .82rem;
+}
+
+#record-list .card-body .text-dark {
+    color: #30495B !important;
+}
+
+#record-list .card-body .badge {
+    background-color: #EAF2F8 !important;
+    color: #557F9D !important;
+    font-size: .88rem !important;
+}
+
+#record-list .card-body > .mb-4.p-3 {
+    border-color: #D5E6EF !important;
+    border-left-color: #8BAFC8 !important;
+    background-color: #F1F6F9 !important;
+}
+
+#record-list .card-body p {
+    color: #40586A;
+    font-size: .94rem;
+}
+
+#section-messages > .message-guidance-note {
+    border-color: #D5E6EF;
+    border-left-color: #6D9DBC;
+    background: #F1F6F9;
+    color: #5F7789;
+    font-size: .86rem;
+}
+
+#section-messages > .message-guidance-note i {
+    color: #557F9D;
+}
+
+#section-messages > #ai-summary-box {
+    border-left-color: #6D9DBC !important;
+    background-color: #EFF6FA;
+}
+
+#section-messages > #ai-summary-box h5,
+#section-messages > #ai-summary-box h5 i {
+    color: #557F9D !important;
+}
+
+#section-records .page-header-card .header-title,
+#section-iep .page-header-card .header-title,
+#section-messages .page-header-card .header-title,
+#section-questions .page-header-card .header-title,
+#section-calendar .page-header-card .header-title,
+#section-home-log .page-header-card .header-title {
+    font-size: 1.2rem !important;
+}
+
+@media (max-width: 768px) {
+    #section-records .page-header-card .header-title,
+    #section-iep .page-header-card .header-title,
+    #section-messages .page-header-card .header-title,
+    #section-questions .page-header-card .header-title,
+    #section-calendar .page-header-card .header-title,
+    #section-home-log .page-header-card .header-title {
+        font-size: 1.1rem !important;
+    }
+
+    #section-records .page-header-card .header-desc,
+    #section-iep .page-header-card .header-desc,
+    #section-messages .page-header-card .header-desc,
+    #section-questions .page-header-card .header-desc,
+    #section-calendar .page-header-card .header-desc,
+    #section-home-log .page-header-card .header-desc {
+        font-size: .86rem;
+    }
+}
