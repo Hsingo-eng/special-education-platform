@@ -341,9 +341,6 @@ function updateUI(user) {
     document.getElementById("nav-user-info").innerText = `${roleName} | ${user.username}`;
     document.getElementById("header-user-avatar").src = avatarSrc;
 
-    const dashboardStats = document.querySelector('.dashboard-stats');
-    if (dashboardStats) dashboardStats.dataset.role = user.role;
-
     const header = document.getElementById("main-nav");
     if (header) header.classList.remove("d-none");
     const workspace = document.getElementById("workspace-shell");
@@ -2562,28 +2559,17 @@ async function submitIepStrategy(goalId) {
     }
 }
 
-// 載入首頁的近期動態與即時摘要數字。
+// 載入首頁近期動態。
 async function loadRecentUpdates() {
     const listEl = document.getElementById('recent-updates-list');
     const titleEl = document.getElementById('recent-updates-title');
     if (!listEl || !titleEl) return;
 
-    const setMetric = (valueId, captionId, value, caption) => {
-        const valueEl = document.getElementById(valueId);
-        const captionEl = document.getElementById(captionId);
-        if (valueEl) valueEl.innerText = value;
-        if (captionEl) captionEl.innerText = caption;
-    };
     const parseDate = value => {
         if (!value) return null;
         const text = String(value).trim();
         const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(text) ? `${text}T00:00:00` : text);
         return Number.isNaN(date.getTime()) ? null : date;
-    };
-    const renderUnavailable = caption => {
-        setMetric('dashboard-record-count', 'dashboard-record-caption', '—', caption);
-        setMetric('dashboard-question-count', 'dashboard-question-caption', '—', caption);
-        setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', caption);
     };
 
     try {
@@ -2598,24 +2584,19 @@ async function loadRecentUpdates() {
         ]);
 
         const endpoints = [
-            { response: recordsRes, key: 'records', fields: ['date', 'timestamp'], type: '治療紀錄', section: 'records', icon: 'fa-file-medical' },
-            { response: homeLogsRes, key: 'homeLogs', fields: ['datetime', 'date'], type: '居家表現', section: 'home-log', icon: 'fa-house-heart' },
-            { response: messagesRes, key: 'messages', fields: ['timestamp', 'date'], type: '留言板', section: 'messages', icon: 'fa-comments' },
-            { response: questionsRes, key: 'questions', fields: ['date', 'timestamp'], type: '提問回覆', section: 'questions', icon: 'fa-circle-question' },
-            { response: iepRes, key: 'iep', fields: ['date', 'updated_at'], type: 'IEP 資料', section: 'iep', icon: 'fa-bullseye' },
-            { response: calendarRes, key: 'calendar', fields: ['start', 'date'], type: '行事曆', section: 'calendar', icon: 'fa-calendar-days' }
+            { response: recordsRes, fields: ['date', 'timestamp'], type: '治療紀錄', section: 'records', icon: 'fa-file-medical' },
+            { response: homeLogsRes, fields: ['datetime', 'date'], type: '居家表現', section: 'home-log', icon: 'fa-house-heart' },
+            { response: messagesRes, fields: ['timestamp', 'date'], type: '留言板', section: 'messages', icon: 'fa-comments' },
+            { response: questionsRes, fields: ['date', 'timestamp'], type: '提問回覆', section: 'questions', icon: 'fa-circle-question' },
+            { response: iepRes, fields: ['date', 'updated_at'], type: 'IEP 資料', section: 'iep', icon: 'fa-bullseye' },
+            { response: calendarRes, fields: ['start', 'date'], type: '行事曆', section: 'calendar', icon: 'fa-calendar-days' }
         ];
-        const dataByKey = {};
         const updates = [];
 
         for (const endpoint of endpoints) {
-            if (!endpoint.response.ok) {
-                dataByKey[endpoint.key] = null;
-                continue;
-            }
+            if (!endpoint.response.ok) continue;
             const json = await endpoint.response.json();
             const items = Array.isArray(json.data) ? json.data : null;
-            dataByKey[endpoint.key] = items;
             if (!items || items.length === 0) continue;
 
             const latest = items
@@ -2627,46 +2608,6 @@ async function loadRecentUpdates() {
                 .sort((a, b) => b.date - a.date)[0];
 
             if (latest) updates.push({ ...endpoint, date: latest.date });
-        }
-
-        const now = new Date();
-        const cutoff = new Date(now);
-        cutoff.setDate(cutoff.getDate() - 29);
-        cutoff.setHours(0, 0, 0, 0);
-        if (Array.isArray(dataByKey.records)) {
-            const count = dataByKey.records.filter(item => {
-                const date = parseDate(item.date || item.timestamp);
-                return date && date >= cutoff && date <= now;
-            }).length;
-            setMetric('dashboard-record-count', 'dashboard-record-caption', String(count), '近 30 日');
-        } else {
-            setMetric('dashboard-record-count', 'dashboard-record-caption', '—', '目前無法讀取');
-        }
-
-        if (Array.isArray(dataByKey.questions)) {
-            const pendingCount = dataByKey.questions.filter(item => !String(item.reply || '').trim()).length;
-            setMetric('dashboard-question-count', 'dashboard-question-caption', String(pendingCount), '尚未回覆');
-        } else {
-            setMetric('dashboard-question-count', 'dashboard-question-caption', '—', '目前無法讀取');
-        }
-
-        if (Array.isArray(dataByKey.calendar)) {
-            const nextEvent = dataByKey.calendar
-                .map(item => ({ item, date: parseDate(item.start || item.date) }))
-                .filter(entry => entry.date && entry.date >= now)
-                .sort((a, b) => a.date - b.date)[0];
-            if (nextEvent) {
-                setMetric(
-                    'dashboard-next-event-date',
-                    'dashboard-next-event-title',
-                    new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric' }).format(nextEvent.date),
-                    nextEvent.item.title || '行事曆活動'
-                );
-            } else {
-                setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', '尚無近期行程');
-            }
-        } else {
-            setMetric('dashboard-next-event-date', 'dashboard-next-event-title', '—', '目前無法讀取');
         }
 
         updates.sort((a, b) => b.date - a.date);
@@ -2694,7 +2635,6 @@ async function loadRecentUpdates() {
         }).join('');
     } catch (error) {
         console.error("載入近期動態失敗:", error);
-        renderUnavailable('資料載入失敗');
         titleEl.innerText = '資料載入失敗';
         listEl.innerHTML = '<div class="dashboard-empty-state dashboard-error-state"><i class="fas fa-triangle-exclamation"></i><span>無法載入近期動態，請稍後再試</span></div>';
     }

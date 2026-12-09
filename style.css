@@ -2307,101 +2307,6 @@ textarea::placeholder {
     color: var(--dashboard-accent-strong);
 }
 
-#dashboard-section .dashboard-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    max-width: 1160px;
-    margin: 0 auto 34px;
-}
-
-#dashboard-section .dashboard-stats[data-role="parents"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-#dashboard-section .dashboard-stat {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-    min-height: 108px;
-    padding: 18px 20px;
-    border: 1px solid #E6ECF1;
-    border-radius: 16px;
-    background: #fff;
-    color: inherit;
-    text-align: left;
-    box-shadow: 0 4px 16px rgba(35, 55, 75, .035);
-    transition: transform .16s ease, box-shadow .16s ease;
-}
-
-#dashboard-section .dashboard-stat:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 9px 22px rgba(35, 55, 75, .08);
-}
-
-#dashboard-section .dashboard-stat-icon {
-    display: grid;
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-    place-items: center;
-    border-radius: 14px;
-    font-size: 1.15rem;
-}
-
-#dashboard-section .dashboard-stat-blue .dashboard-stat-icon {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
-}
-
-#dashboard-section .dashboard-stat-rose .dashboard-stat-icon {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
-}
-
-#dashboard-section .dashboard-stat-orange .dashboard-stat-icon {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
-}
-
-#dashboard-section .dashboard-stat-copy,
-#dashboard-section .dashboard-stat-value {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-#dashboard-section .dashboard-stat-label {
-    color: #6F8091;
-    font-size: .8rem;
-    font-weight: 650;
-}
-
-#dashboard-section .dashboard-stat-value {
-    margin-top: 4px;
-    color: #253A50;
-    font-size: 1.4rem;
-    font-weight: 750;
-    line-height: 1.15;
-}
-
-#dashboard-section #dashboard-next-event-date {
-    font-size: 1.2rem;
-}
-
-#dashboard-section .dashboard-stat-value small {
-    overflow: hidden;
-    max-width: 100%;
-    margin-top: 4px;
-    color: #91A0AE;
-    font-size: .72rem;
-    font-weight: 500;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 #dashboard-section .system-modules-section {
     margin-bottom: 34px;
 }
@@ -2662,27 +2567,6 @@ textarea::placeholder {
         font-size: 1.15rem;
     }
 
-    #dashboard-section .dashboard-stats {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-bottom: 28px;
-    }
-
-    #dashboard-section .dashboard-stats[data-role="parents"] {
-        grid-template-columns: 1fr;
-    }
-
-    #dashboard-section .dashboard-stat {
-        min-height: 82px;
-        padding: 14px 16px;
-    }
-
-    #dashboard-section .dashboard-stat-icon {
-        flex-basis: 42px;
-        width: 42px;
-        height: 42px;
-    }
-
     #dashboard-section .dashboard-lower-grid {
         grid-template-columns: 1fr;
     }
@@ -2693,5 +2577,170 @@ textarea::placeholder {
 
     #dashboard-section .dashboard-section-heading span {
         display: none;
+    }
+}
+
+/* Functional page typography and color refinement */
+#section-records,
+#section-iep,
+#section-messages,
+#section-questions,
+#section-calendar,
+#section-home-log {
+    color: #40586A;
+}
+
+#section-records > .page-header-card,
+#section-iep > .page-header-card,
+#section-messages > .page-header-card,
+#section-questions > .page-header-card,
+#section-calendar > .page-header-card,
+#section-home-log > .page-header-card {
+    border: 1px solid #D7E5ED;
+    border-radius: 16px;
+    background: #EAF2F8;
+    box-shadow: 0 4px 14px rgba(60, 89, 108, .05);
+}
+
+#section-records .page-header-card .header-icon-box,
+#section-iep .page-header-card .header-icon-box,
+#section-messages .page-header-card .header-icon-box,
+#section-questions .page-header-card .header-icon-box,
+#section-calendar .page-header-card .header-icon-box,
+#section-home-log .page-header-card .header-icon-box {
+    background-color: #DDEAF3;
+    color: #557F9D;
+}
+
+#section-records .page-header-card .header-title,
+#section-iep .page-header-card .header-title,
+#section-messages .page-header-card .header-title,
+#section-questions .page-header-card .header-title,
+#section-calendar .page-header-card .header-title,
+#section-home-log .page-header-card .header-title {
+    color: #2D4D64;
+    font-size: 1.2rem;
+}
+
+#section-records .page-header-card .header-desc,
+#section-iep .page-header-card .header-desc,
+#section-messages .page-header-card .header-desc,
+#section-questions .page-header-card .header-desc,
+#section-calendar .page-header-card .header-desc,
+#section-home-log .page-header-card .header-desc {
+    color: #6E8799;
+    font-size: .9rem;
+}
+
+#section-records .page-header-card .btn-success,
+#section-iep .page-header-card .btn-success,
+#section-iep .iep-content-column .btn-outline-success,
+#section-messages .page-header-card .btn-outline-primary,
+#section-messages .input-group .btn-primary,
+#section-questions .page-header-card .btn-info,
+#section-home-log .page-header-card .btn-primary {
+    border-color: #5D8FB5;
+    background-color: #5D8FB5;
+    color: #fff;
+}
+
+#section-records .page-header-card .btn-success:hover,
+#section-iep .page-header-card .btn-success:hover,
+#section-iep .iep-content-column .btn-outline-success:hover,
+#section-messages .page-header-card .btn-outline-primary:hover,
+#section-messages .input-group .btn-primary:hover,
+#section-questions .page-header-card .btn-info:hover,
+#section-home-log .page-header-card .btn-primary:hover {
+    border-color: #4B7D9F;
+    background-color: #4B7D9F;
+    color: #fff;
+}
+
+#record-list .card-header {
+    border-bottom: 0;
+    background-color: #5D8FB5 !important;
+    color: #fff;
+    font-size: .98rem;
+}
+
+#record-list .card-header .badge {
+    color: #557F9D !important;
+    font-size: .88rem !important;
+}
+
+#record-list .card-body .small {
+    color: #708493 !important;
+    font-size: .82rem;
+}
+
+#record-list .card-body .text-dark {
+    color: #30495B !important;
+}
+
+#record-list .card-body .badge {
+    background-color: #EAF2F8 !important;
+    color: #557F9D !important;
+    font-size: .88rem !important;
+}
+
+#record-list .card-body > .mb-4.p-3 {
+    border-color: #D5E6EF !important;
+    border-left-color: #8BAFC8 !important;
+    background-color: #F1F6F9 !important;
+}
+
+#record-list .card-body p {
+    color: #40586A;
+    font-size: .94rem;
+}
+
+#section-messages > .message-guidance-note {
+    border-color: #D5E6EF;
+    border-left-color: #6D9DBC;
+    background: #F1F6F9;
+    color: #5F7789;
+    font-size: .86rem;
+}
+
+#section-messages > .message-guidance-note i {
+    color: #557F9D;
+}
+
+#section-messages > #ai-summary-box {
+    border-left-color: #6D9DBC !important;
+    background-color: #EFF6FA;
+}
+
+#section-messages > #ai-summary-box h5,
+#section-messages > #ai-summary-box h5 i {
+    color: #557F9D !important;
+}
+
+#section-records .page-header-card .header-title,
+#section-iep .page-header-card .header-title,
+#section-messages .page-header-card .header-title,
+#section-questions .page-header-card .header-title,
+#section-calendar .page-header-card .header-title,
+#section-home-log .page-header-card .header-title {
+    font-size: 1.2rem !important;
+}
+
+@media (max-width: 768px) {
+    #section-records .page-header-card .header-title,
+    #section-iep .page-header-card .header-title,
+    #section-messages .page-header-card .header-title,
+    #section-questions .page-header-card .header-title,
+    #section-calendar .page-header-card .header-title,
+    #section-home-log .page-header-card .header-title {
+        font-size: 1.1rem !important;
+    }
+
+    #section-records .page-header-card .header-desc,
+    #section-iep .page-header-card .header-desc,
+    #section-messages .page-header-card .header-desc,
+    #section-questions .page-header-card .header-desc,
+    #section-calendar .page-header-card .header-desc,
+    #section-home-log .page-header-card .header-desc {
+        font-size: .86rem;
     }
 }
