@@ -876,222 +876,80 @@
                 </div>
             </div>
 
-            <!-- 🌟 第 7 個功能版塊：平台操作導覽 (Dark Editorial Workspace) -->
             <div id="section-guide" class="d-none animate-fade">
-                
-                <!-- Editorial Header -->
-                <header class="guide-editorial-header">
-                    <div class="guide-header-left">
-                        <i class="fas fa-book-open guide-header-icon"></i>
-                        <div>
-                            <div class="guide-subtitle-eng">PLATFORM USER GUIDE</div>
-                            <h2 class="guide-main-title">平台操作導覽</h2>
-                            <p class="guide-desc">系統功能教學與問題回報 Q&A</p>
+                <div class="guide-manual">
+                    <header class="guide-toolbar">
+                        <div class="guide-toolbar-title">
+                            <div class="guide-breadcrumb"><i class="fas fa-book-open"></i><span>使用說明</span><i class="fas fa-chevron-right"></i><strong>功能導覽</strong></div>
+                            <div class="guide-title-row"><h1>功能操作導覽</h1><span class="guide-count">6 項功能</span></div>
+                        </div>
+                        <div class="guide-role-label"><i class="fas fa-user-check"></i> 教學內容依登入角色顯示</div>
+                    </header>
+                    <div class="guide-layout">
+                        <aside class="guide-index" aria-label="導覽功能目錄">
+                            <div class="guide-index-heading"><span>功能目錄</span><i class="fas fa-list-ul" aria-hidden="true"></i></div>
+                            <nav class="guide-index-list" aria-label="選擇導覽功能">
+                                <button type="button" class="guide-nav-item is-active" data-guide-target="records" aria-controls="guide-topic-records" aria-current="page" onclick="selectGuideTopic('records', this)"><span class="guide-nav-number">01</span><i class="fas fa-file-medical" aria-hidden="true"></i><span>治療紀錄</span></button>
+                                <button type="button" class="guide-nav-item" data-guide-target="iep" aria-controls="guide-topic-iep" onclick="selectGuideTopic('iep', this)"><span class="guide-nav-number">02</span><i class="fas fa-folder-open" aria-hidden="true"></i><span>IEP 目標與策略</span></button>
+                                <button type="button" class="guide-nav-item" data-guide-target="messages" aria-controls="guide-topic-messages" onclick="selectGuideTopic('messages', this)"><span class="guide-nav-number">03</span><i class="fas fa-comments" aria-hidden="true"></i><span>留言板</span></button>
+                                <button type="button" class="guide-nav-item" data-guide-target="calendar" aria-controls="guide-topic-calendar" onclick="selectGuideTopic('calendar', this)"><span class="guide-nav-number">04</span><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>行事曆</span></button>
+                                <button type="button" class="guide-nav-item" data-guide-target="home-log" aria-controls="guide-topic-home-log" onclick="selectGuideTopic('home-log', this)"><span class="guide-nav-number">05</span><i class="fas fa-house-user" aria-hidden="true"></i><span>居家表現</span></button>
+                                <button type="button" class="guide-nav-item" data-guide-target="questions" aria-controls="guide-topic-questions" onclick="selectGuideTopic('questions', this)"><span class="guide-nav-number">06</span><i class="fas fa-circle-question" aria-hidden="true"></i><span>提問回覆</span></button>
+                            </nav>
+                            <div class="guide-index-note"><i class="fas fa-lightbulb" aria-hidden="true"></i><span>步驟依角色權限調整</span></div>
+                        </aside>
+                        <div class="guide-topic-list" aria-live="polite">
+                            <section id="guide-topic-records" class="guide-topic is-active" data-guide-topic="records" data-guide-color="blue">
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-file-medical" aria-hidden="true"></i> 功能 01</span><span class="guide-topic-audience">教師・治療師・家長</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">01</span><div><h2>治療紀錄</h2><p>掌握課堂內容、學習表現與團隊建議。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content">
+                                    <div class="guide-steps role-only" data-allow="therapist teacher"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>新增與填寫基本資訊</h3><p>選擇日期、形式與時長，並記錄幼兒當天的參與狀況。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>填寫教學領域與具體建議</h3><p>勾選本堂課領域，提供融入班級作息的具體建議。</p></div></article><article class="guide-step"><span class="guide-step-number">3</span><div><h3>查看或回應紀錄</h3><p>儲存後可查看內容，並在紀錄下方與團隊交流。</p></div></article></div>
+                                    <div class="guide-steps role-only" data-allow="parents"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>檢閱專業治療紀錄</h3><p>查看課程內容、課堂表現與團隊提供的家庭建議。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>留言回饋實施狀況</h3><p>分享在家嘗試建議的情形，或提出想討論的問題。</p></div></article></div>
+                                    <div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-file-medical"></i> 治療紀錄</strong><small>日期　・　形式　・　參與度</small><div class="guide-example-box"><b>本堂教學領域</b><span>構音練習</span></div><div class="guide-example-box is-tinted"><b>課堂建議</b><span>查看紀錄與團隊回饋…</span></div></div></div>
+                                </div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> 可用操作依帳號權限顯示</span><button type="button" onclick="showSection('records')">前往治療紀錄 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
+                            <section id="guide-topic-iep" class="guide-topic" data-guide-topic="iep" data-guide-color="green" hidden>
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-folder-open" aria-hidden="true"></i> 功能 02</span><span class="guide-topic-audience">教師・治療師・家長</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">02</span><div><h2>IEP 目標與策略</h2><p>查看目標進度，了解專業團隊建議。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content"><div class="guide-steps role-only" data-allow="teacher"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>建立學期目標</h3><p>選擇「新增目標」，填寫團隊希望共同追蹤的重點。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>更新目標狀態</h3><p>依孩子表現更新為未開始、練習中或已達成。</p></div></article></div><div class="guide-steps role-only" data-allow="therapist"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>選擇 IEP 目標</h3><p>展開目標卡片，查看進度與團隊已提供的策略。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>提供專業引導建議</h3><p>補充可在班級或日常情境中使用的策略。</p></div></article></div><div class="guide-steps role-only" data-allow="parents"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>查看孩子目前的目標</h3><p>展開目標卡片，了解進度與專業團隊提供的策略。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>和團隊分享觀察</h3><p>如有居家練習或新觀察，可透過留言與團隊同步。</p></div></article></div><div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-bullseye"></i> IEP 目標</strong><small>語言表達・學期目標</small><div class="guide-example-box"><b>目前進度</b><span>練習中　●●○</span></div><div class="guide-example-box is-tinted"><b>執行策略</b><span>展開查看團隊建議…</span></div></div></div></div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> 可用操作依帳號權限顯示</span><button type="button" onclick="showSection('iep')">前往 IEP 資料 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
+                            <section id="guide-topic-messages" class="guide-topic" data-guide-topic="messages" data-guide-color="purple" hidden>
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-comments" aria-hidden="true"></i> 功能 03</span><span class="guide-topic-audience">所有角色</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">03</span><div><h2>留言板</h2><p>和團隊交流日常觀察，整理討論重點。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content"><div class="guide-steps"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>傳送團隊訊息</h3><p>輸入訊息並送出，和團隊分享觀察。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>查看 AI 重點摘要</h3><p>點擊「AI 重點摘要」整理近期留言；重要服務決策由團隊共同確認。</p></div></article></div><div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-comments"></i> 團隊留言</strong><small>分享觀察、接續討論</small><div class="guide-example-box"><b>團隊訊息</b><span>今天的活動參與情形…</span></div><div class="guide-example-box is-tinted"><b>AI 重點摘要</b><span>查看近期討論重點…</span></div></div></div></div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> AI 摘要供團隊參考</span><button type="button" onclick="showSection('messages')">前往留言板 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
+                            <section id="guide-topic-calendar" class="guide-topic" data-guide-topic="calendar" data-guide-color="orange" hidden>
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 功能 04</span><span class="guide-topic-audience">所有角色</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">04</span><div><h2>行事曆</h2><p>統整會議、治療時間與重要排程。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content"><div class="guide-steps"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>切換月份並選擇日期</h3><p>使用月份選擇器瀏覽行程，點選日期查看安排。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>新增或查看排程</h3><p>依帳號權限新增會議、治療時間等重要事件。</p></div></article></div><div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-calendar-alt"></i> 本月行程</strong><small>選擇日期查看安排</small><div class="guide-calendar-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="guide-example-box is-tinted"><b>重要排程</b><span>查看當日事件…</span></div></div></div></div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> 事件顏色依建立者角色標示</span><button type="button" onclick="showSection('calendar')">前往行事曆 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
+                            <section id="guide-topic-home-log" class="guide-topic" data-guide-topic="home-log" data-guide-color="rose" hidden>
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-house-user" aria-hidden="true"></i> 功能 05</span><span class="guide-topic-audience">家長・教師・治療師</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">05</span><div><h2>居家表現</h2><p>分享孩子在家中的日常觀察與照片。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content"><div class="guide-steps role-only" data-allow="parents"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>新增日常紀錄</h3><p>選擇發展領域，補充文字並視需要上傳照片。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>查看團隊回應</h3><p>回到貼文查看專業團隊的留言與互動。</p></div></article></div><div class="guide-steps role-only" data-allow="therapist teacher"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>查看家長分享</h3><p>閱讀日常表現與照片，了解孩子在家中的狀況。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>給予支持與回饋</h3><p>使用留言或互動回應家長，提供容易採用的建議。</p></div></article></div><div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-house-user"></i> 居家觀察</strong><small>發展領域・日期</small><div class="guide-example-box"><b>今天的練習</b><span>分享日常表現與照片…</span></div><div class="guide-example-box is-tinted"><b>團隊互動</b><span>查看回饋或送出鼓勵…</span></div></div></div></div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> 可用操作依帳號權限顯示</span><button type="button" onclick="showSection('home-log')">前往居家表現 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
+                            <section id="guide-topic-questions" class="guide-topic" data-guide-topic="questions" data-guide-color="cyan" hidden>
+                                <div class="guide-topic-meta"><span class="guide-topic-tag"><i class="fas fa-circle-question" aria-hidden="true"></i> 功能 06</span><span class="guide-topic-audience">所有角色</span></div>
+                                <div class="guide-topic-heading"><span class="guide-large-number">06</span><div><h2>提問回覆</h2><p>提出跨專業問題並追蹤回覆狀態。</p></div><i class="fas fa-star guide-topic-mark" aria-hidden="true"></i></div>
+                                <div class="guide-topic-content"><div class="guide-steps"><article class="guide-step"><span class="guide-step-number">1</span><div><h3>新增問題並指定對象</h3><p>描述想討論的情況，選擇希望回覆的團隊成員。</p></div></article><article class="guide-step"><span class="guide-step-number">2</span><div><h3>追蹤回覆狀態</h3><p>回到提問卡查看待回覆或已回覆狀態，並閱讀團隊回覆。</p></div></article></div><div class="guide-example" aria-hidden="true"><div class="guide-example-bar"><i></i><i></i><i></i><span>畫面示意</span></div><div class="guide-example-window"><strong><i class="fas fa-circle-question"></i> 團隊提問</strong><small>指定回覆對象</small><div class="guide-example-box"><b>問題描述</b><span>輸入想請團隊協助的內容…</span></div><div class="guide-example-status"><span>等待回覆</span><span>已回覆</span></div></div></div></div>
+                                <div class="guide-topic-footer"><span><i class="fas fa-circle-info" aria-hidden="true"></i> 可查看每位對象的回覆狀態</span><button type="button" onclick="showSection('questions')">前往提問回覆 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
+                            </section>
                         </div>
                     </div>
-                    <!-- 裝飾用大型背景拼圖 -->
-                    <svg class="guide-header-puzzle d-none d-md-block" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                </header>
-
-                <div class="row g-5">
-                    <!-- 左側：教學時間軸 (Timeline Layout) -->
-                    <div class="col-12 col-lg-8">
-                        <div class="guide-timeline">
-                            
-                            <!-- 模組 01：治療紀錄 (品牌藍) -->
-                            <div class="timeline-chapter" style="--chapter-color: #4385FF;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">01</span>
-                                    <!-- 拼圖接點 -->
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-file-medical chapter-icon"></i>治療紀錄操作</h3>
-                                </div>
-
-                                <div class="role-only" data-allow="therapist teacher">
-                                    <div class="step-item">
-                                        <div class="step-header">
-                                            <div class="step-num-box">1</div>
-                                            <h4 class="step-title">新增與填寫基本資訊</h4>
-                                        </div>
-                                        <p class="step-desc">點擊右上方「新增紀錄」，依序選擇日期、形式與時長，並勾選幼兒當天的參與狀況。</p>
-                                        <div class="step-img-box">
-                                            <div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為新增按鈕與表單上半部截圖</small></div>
-                                        </div>
-                                    </div>
-                                    <div class="step-item">
-                                        <div class="step-header">
-                                            <div class="step-num-box">2</div>
-                                            <h4 class="step-title">填寫教學領域與具體建議</h4>
-                                        </div>
-                                        <p class="step-desc">勾選本堂課的領域，並在下方給予「融入班級作息的具體建議」，協助團隊掌握日常引導方向。</p>
-                                        <div class="step-img-box">
-                                            <div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為教學領域與建議框截圖</small></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="role-only" data-allow="parents">
-                                    <div class="step-item">
-                                        <div class="step-header">
-                                            <div class="step-num-box">1</div>
-                                            <h4 class="step-title">檢閱專業治療紀錄</h4>
-                                        </div>
-                                        <p class="step-desc">您可以在此查看治療師與教師為孩子安排的課程內容、課堂表現，以及給予家庭的具體建議。</p>
-                                        <div class="step-img-box">
-                                            <div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為治療紀錄檢視畫面截圖</small></div>
-                                        </div>
-                                    </div>
-                                    <div class="step-item">
-                                        <div class="step-header">
-                                            <div class="step-num-box">2</div>
-                                            <h4 class="step-title">留言回饋實施狀況</h4>
-                                        </div>
-                                        <p class="step-desc">若您在家中有嘗試執行專業建議，或有任何疑問，可直接於該筆紀錄下方留言，與團隊保持同步。</p>
-                                        <div class="step-img-box">
-                                            <div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為紀錄下方留言框截圖</small></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 模組 02：IEP 資料 (綠色) -->
-                            <div class="timeline-chapter" style="--chapter-color: #22C58B;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">02</span>
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-folder-open chapter-icon"></i>IEP 目標與策略</h3>
-                                </div>
-
-                                <div class="role-only" data-allow="teacher">
-                                    <div class="step-item">
-                                        <div class="step-header"><div class="step-num-box" style="border-color:#22C58B; color:#22C58B;">1</div><h4 class="step-title">建立目標與切換狀態</h4></div>
-                                        <p class="step-desc">點擊「新增目標」建立學期重點。您可隨時透過下拉選單更新狀態（未開始、練習中、已達成）。</p>
-                                        <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為建立目標與下拉狀態截圖</small></div></div>
-                                    </div>
-                                </div>
-
-                                <div class="role-only" data-allow="therapist">
-                                    <div class="step-item">
-                                        <div class="step-header"><div class="step-num-box" style="border-color:#22C58B; color:#22C58B;">1</div><h4 class="step-title">針對目標給予專業建議</h4></div>
-                                        <p class="step-desc">點擊展開 IEP 目標卡片，您可針對該項目填寫您的專業引導策略，協助教師在班級中執行。</p>
-                                        <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為展開目標與輸入框截圖</small></div></div>
-                                    </div>
-                                </div>
-
-                                <div class="role-only" data-allow="parents">
-                                    <div class="step-item">
-                                        <div class="step-header"><div class="step-num-box" style="border-color:#22C58B; color:#22C58B;">1</div><h4 class="step-title">檢閱 IEP 進度與策略</h4></div>
-                                        <p class="step-desc">點擊展開卡片，即可了解孩子目前的 IEP 目標達成狀態，以及專業團隊正在使用的引導策略。</p>
-                                        <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為展開目標截圖</small></div></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 模組 03：留言板 (紫色) -->
-                            <div class="timeline-chapter" style="--chapter-color: #A47AFF;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">03</span>
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-comments chapter-icon"></i>留言板交流</h3>
-                                </div>
-                                <!-- 步驟 1 -->
-                                <div class="step-item">
-                                    <div class="step-header"><div class="step-num-box" style="border-color:#A47AFF; color:#A47AFF;">1</div><h4 class="step-title">跨專業日常對話</h4></div>
-                                    <p class="step-desc">使用者可以在這個功能中自由對話。請在訊息欄中輸入訊息，點擊右側小飛機即可送出訊息。</p>
-                                    <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為留言板對話畫面截圖</small></div></div>
-                                </div>
-                                <!-- 🌟 新增：步驟 2（AI 統整訊息） -->
-                                <div class="step-item">
-                                    <div class="step-header">
-                                        <div class="step-num-box" style="border-color:#A47AFF; color:#A47AFF;">2</div>
-                                        <h4 class="step-title">AI 訊息統整與重點摘要</h4>
-                                    </div>
-                                    <p class="step-desc">點擊訊息區上方或工具列的 AI 統整功能，系統會自動彙整近期留言重點。</p>
-                                    <div class="step-img-box">
-                                        <div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為 AI 統整訊息功能截圖</small></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 模組 04：行事曆 (橘色) -->
-                            <div class="timeline-chapter" style="--chapter-color: #F5A443;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">04</span>
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-calendar-alt chapter-icon"></i>行事曆管理</h3>
-                                </div>
-                                <div class="step-item">
-                                    <div class="step-header"><div class="step-num-box" style="border-color:#F5A443; color:#F5A443;">1</div><h4 class="step-title">新增與查閱排程</h4></div>
-                                    <p class="step-desc">點擊行事曆上的日期即可新增重要排程（如會議、請假、治療時間）。系統會根據建立者身分自動給予顏色標示。</p>
-                                    <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為點擊行事曆新增事件的截圖</small></div></div>
-                                </div>
-                            </div>
-
-                            <!-- 模組 05：居家表現 (珊瑚紅) -->
-                            <div class="timeline-chapter" style="--chapter-color: #FF6B6B;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">05</span>
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-home chapter-icon"></i>居家表現互動</h3>
-                                </div>
-
-                                <div class="role-only" data-allow="parents">
-                                    <div class="step-item">
-                                        <div class="step-header"><div class="step-num-box" style="border-color:#FF6B6B; color:#FF6B6B;">1</div><h4 class="step-title">上傳日常表現與照片</h4></div>
-                                        <p class="step-desc">點選「新增紀錄」，選擇發展領域標籤並上傳照片與文字，讓團隊了解孩子在家中最真實的表現。</p>
-                                        <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為居家發文視窗與標籤截圖</small></div></div>
-                                    </div>
-                                </div>
-
-                                <div class="role-only" data-allow="therapist teacher">
-                                    <div class="step-item">
-                                        <div class="step-header"><div class="step-num-box" style="border-color:#FF6B6B; color:#FF6B6B;">1</div><h4 class="step-title">給予家長支持與回饋</h4></div>
-                                        <p class="step-desc">查閱家長貼文後，若無時間長篇回覆，可直接點擊「已閱」或「鼓勵」等微互動按鈕，給予家長最即時的溫暖支持。</p>
-                                        <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為已閱、鼓勵、愛心按鈕截圖</small></div></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 模組 06：提問回覆 (青藍色) -->
-                            <div class="timeline-chapter" style="--chapter-color: #06B6D4;">
-                                <div class="chapter-header">
-                                    <span class="chapter-num">06</span>
-                                    <svg class="chapter-puzzle-node" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path class="svg-puzzle-path"/></svg>
-                                    <h3 class="chapter-title"><i class="fas fa-question-circle chapter-icon"></i>提問回覆專區</h3>
-                                </div>
-                                <div class="step-item">
-                                    <div class="step-header"><div class="step-num-box" style="border-color:#06B6D4; color:#06B6D4;">1</div><h4 class="step-title">指定對象精準提問</h4></div>
-                                    <p class="step-desc">發起提問時，可以精準勾選希望回答的對象。提問卡片會以「三欄式設計」清楚標示待回覆/已回覆狀態，讓跨專業對話有條不紊。</p>
-                                    <div class="step-img-box"><div class="guide-img-placeholder"><i class="fas fa-image fa-2x mb-2"></i><br><small>請替換為提問表單與複選對象截圖</small></div></div>
-                                </div>
-                            </div>
-
+                    <section class="guide-help-area" aria-labelledby="guide-help-title">
+                        <div class="guide-help-form">
+                            <div class="guide-help-heading"><span class="guide-help-icon"><i class="fas fa-life-ring" aria-hidden="true"></i></span><div><h2 id="guide-help-title">需要協助？</h2><p>留下操作問題或功能建議，管理員將與您聯繫。</p></div></div>
+                            <label class="visually-hidden" for="support-content">問題描述</label>
+                            <textarea class="form-control guide-support-input" id="support-content" rows="3" placeholder="請描述您遇到的問題..."></textarea>
+                            <button type="button" class="guide-support-submit" onclick="submitSupport()">送出問題 <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></button>
                         </div>
-                    </div>
-
-                    <!-- 右側：獨立 HELP CENTER -->
-                    <div class="col-12 col-lg-4">
-                        <div class="support-center-panel sticky-top" style="top: 20px;">
-                            
-                            <div class="support-header-icon"><i class="fas fa-headset"></i></div>
-                            <h4 class="fw-bold mb-2 text-white">遇到困難嗎？</h4>
-                            <p class="mb-4" style="color:#A8B5C7; font-size: 0.95rem;">若您在操作網站時遇到錯誤或有功能建議，請在此填寫，管理員將會與您聯繫。</p>
-                            
-                            <div class="mb-4">
-                                <textarea class="form-control support-input-dark" id="support-content" rows="4" placeholder="請描述您的問題..."></textarea>
-                            </div>
-                            
-                            <button class="btn-support-submit" onclick="submitSupport()">
-                                送出問題 <i class="fas fa-arrow-right ms-2"></i>
-                            </button>
-                            
-                            <!-- 對話式紀錄容器 -->
-                            <div class="qna-history-list" id="support-qna-list">
-                                <div class="text-center text-muted small py-3"><i class="fas fa-spinner fa-spin me-2"></i>載入中...</div>
-                            </div>
-                            
-                        </div>
-                    </div>
+                        <div class="guide-help-history"><div class="guide-history-heading"><i class="fas fa-inbox" aria-hidden="true"></i><h3>問題回報紀錄</h3></div><div id="support-qna-list" class="guide-qna-list"><div class="text-center small py-3 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>載入中...</div></div></div>
+                    </section>
                 </div>
             </div>
         </div>
