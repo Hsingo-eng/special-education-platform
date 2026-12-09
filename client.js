@@ -2643,6 +2643,33 @@ async function loadRecentUpdates() {
 // ==========================================
 // 💡 系統操作導覽與 Q&A 發送
 // ==========================================
+function selectGuideTopic(topicId, selectedButton) {
+    const activeTopic = document.getElementById(`guide-topic-${topicId}`);
+    const guide = document.getElementById('section-guide');
+    const activeButton = selectedButton || guide?.querySelector(`[data-guide-target="${topicId}"]`);
+
+    if (!guide || !activeTopic || !activeButton) {
+        console.error(`無法切換平台導覽內容：${topicId}`);
+        return;
+    }
+
+    guide.querySelectorAll('[data-guide-topic]').forEach(topic => {
+        const isActive = topic === activeTopic;
+        topic.hidden = !isActive;
+        topic.classList.toggle('is-active', isActive);
+    });
+
+    guide.querySelectorAll('.guide-nav-item').forEach(button => {
+        const isActive = button === activeButton;
+        button.classList.toggle('is-active', isActive);
+        if (isActive) {
+            button.setAttribute('aria-current', 'page');
+        } else {
+            button.removeAttribute('aria-current');
+        }
+    });
+}
+
 async function submitSupport() {
     const content = document.getElementById('support-content').value.trim();
 
