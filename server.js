@@ -4,13 +4,23 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const { google } = require("googleapis");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const http = require("http");
 const { Server } = require("socket.io");
 const multer = require("multer");
 const stream = require("stream");
+const { getMonitorApiResponse } = require("./monitoring");
 
 // 載入環境變數
 dotenv.config();
+const MONITOR_USERNAME = process.env.MONITOR_USERNAME || "";
+const MONITOR_PASSWORD = process.env.MONITOR_PASSWORD || "";
+if (Boolean(MONITOR_USERNAME) !== Boolean(MONITOR_PASSWORD)) {
+    throw new Error("MONITOR_USERNAME 和 MONITOR_PASSWORD 必須同時設定或同時留白。");
+}
+if (MONITOR_PASSWORD && MONITOR_PASSWORD.length < 20) {
+    throw new Error("MONITOR_PASSWORD 至少需要 20 個字元。");
+}
 console.log("👉 程式讀到的 Sheet ID:", process.env.GOOGLE_SHEET_ID);
 
 const app = express();
@@ -33,6 +43,17 @@ const io = new Server(server, {
         credentials: true
     },
     allowEIO3: true 
+});
+
+io.use((socket, next) => {
+    const accessToken = socket.handshake.auth && socket.handshake.auth.token;
+    if (!accessToken) return next(new Error("未登入"));
+
+    jwt.verify(accessToken, process.env.JWT_SECRET, (error, user) => {
+        if (error || !user || user.role === "monitor") return next(new Error("無權限"));
+        socket.data.user = user;
+        next();
+    });
 });
 
 // --- 設定 ---
@@ -144,6 +165,13 @@ const checkRole = (allowedRoles) => {
     };
 };
 
+const safeEqual = (value, expected) => {
+    const valueBuffer = Buffer.from(String(value || ""));
+    const expectedBuffer = Buffer.from(expected);
+    return valueBuffer.length === expectedBuffer.length
+        && crypto.timingSafeEqual(valueBuffer, expectedBuffer);
+};
+
 const getRoleLabel = (role) => role === 'teacher' ? '教師' : (role === 'therapist' ? '治療師' : '家長');
 
 const cleanHomeAuthorName = (name, roleLabel) => String(name || '')
@@ -202,10 +230,45 @@ const generateSummaryWithFallback = async (prompt) => {
 };
 
 // --- API 路由 ---
+app.use((req, res, next) => {
+    if (!req.path.startsWith("/api/")) return next();
+
+    const authHeader = req.headers.authorization || "";
+    const accessToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    if (!accessToken) return next();
+
+    let user;
+    try {
+        user = jwt.verify(accessToken, process.env.JWT_SECRET);
+    } catch (error) {
+        return next();
+    }
+    if (user.role !== "monitor") return next();
+
+    if (req.method !== "GET") {
+        return res.status(403).json({ message: "監控測試帳號為唯讀，無法修改資料。" });
+    }
+    if (req.path === "/api/auth/me") {
+        return res.json({ username: user.username, role: user.role, name: user.name });
+    }
+
+    const result = getMonitorApiResponse(req.method, req.path);
+    return res.status(result.status).json(result.body);
+});
+
 app.get("/", (req, res) => res.send("學前特教專業人員溝通平台後端伺服器運作中！🚀"));
 
 app.post("/api/auth/login", async (req, res) => {
     const { username, password } = req.body;
+    if (MONITOR_USERNAME && username === MONITOR_USERNAME) {
+        if (!safeEqual(password, MONITOR_PASSWORD)) {
+            return res.status(401).json({ message: "帳號或密碼錯誤" });
+        }
+        const monitorUser = { username: MONITOR_USERNAME, role: "monitor", name: "網站監控測試" };
+        const token = jwt.sign(monitorUser, process.env.JWT_SECRET, { expiresIn: "1d" });
+        return res.json({ token, user: { name: monitorUser.name, role: monitorUser.role } });
+    }
+
     try {
         const users = await getSheetData("users");
         const user = users.find(u => u.username === username && u.password === password);

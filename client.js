@@ -204,7 +204,7 @@ document.addEventListener('click', function (e) {
 
 if (typeof io !== 'undefined') {
     // 🟢 強制開啟 websocket 與 polling 雙通道
-    socket = io(API_URL, { transports: ['websocket', 'polling'] });
+    socket = io(API_URL, { transports: ['websocket', 'polling'], auth: { token } });
 
     socket.on("calendar_update", () => {
         if (calendar) calendar.refetchEvents();
@@ -330,7 +330,9 @@ function updateUI(user) {
     let roleName = '家長';
     let avatarSrc = 'sticker3.png';
 
-    if (user.role === 'teacher') {
+    if (user.role === 'monitor') {
+        roleName = '監控測試（唯讀）';
+    } else if (user.role === 'teacher') {
         roleName = '教師';
         avatarSrc = 'sticker1.png';
     } else if (user.role === 'therapist') {
@@ -340,6 +342,21 @@ function updateUI(user) {
 
     document.getElementById("nav-user-info").innerText = `${roleName} | ${user.username}`;
     document.getElementById("header-user-avatar").src = avatarSrc;
+
+    let monitorNotice = document.getElementById("monitor-mode-banner");
+    const dashboard = document.getElementById("dashboard-section");
+    if (user.role === "monitor" && dashboard) {
+        if (!monitorNotice) {
+            monitorNotice = document.createElement("div");
+            monitorNotice.id = "monitor-mode-banner";
+            monitorNotice.className = "alert alert-info rounded-4 mx-3 mt-3";
+            monitorNotice.setAttribute("role", "status");
+            monitorNotice.textContent = "監控測試模式：目前顯示的內容皆為合成資料，帳號僅供讀取，所有修改操作都會被拒絕。";
+            dashboard.prepend(monitorNotice);
+        }
+    } else if (monitorNotice) {
+        monitorNotice.remove();
+    }
 
     const header = document.getElementById("main-nav");
     if (header) header.classList.remove("d-none");
