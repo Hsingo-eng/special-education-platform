@@ -2602,7 +2602,7 @@ async function loadRecentUpdates() {
 
         const endpoints = [
             { response: recordsRes, fields: ['date', 'timestamp'], type: '治療紀錄', section: 'records', icon: 'fa-file-medical' },
-            { response: homeLogsRes, fields: ['datetime', 'date'], type: '居家表現', section: 'home-log', icon: 'fa-house-heart' },
+            { response: homeLogsRes, fields: ['datetime', 'date'], type: '居家表現', section: 'home-log', icon: 'fa-house-user' },
             { response: messagesRes, fields: ['timestamp', 'date'], type: '留言板', section: 'messages', icon: 'fa-comments' },
             { response: questionsRes, fields: ['date', 'timestamp'], type: '提問回覆', section: 'questions', icon: 'fa-circle-question' },
             { response: iepRes, fields: ['date', 'updated_at'], type: 'IEP 資料', section: 'iep', icon: 'fa-bullseye' },
