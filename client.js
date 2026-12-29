@@ -2643,7 +2643,7 @@ async function loadRecentUpdates() {
             const timestamp = u.date.toISOString();
             return `
                 <button type="button" class="dashboard-activity-row" onclick="showSection('${u.section}')">
-                    <span class="dashboard-activity-icon"><i class="fas ${u.icon}"></i></span>
+                    <span class="dashboard-activity-icon activity-tone-${u.section}"><i class="fas ${u.icon}"></i></span>
                     <span class="dashboard-activity-copy"><strong>${u.type}</strong><small>查看最近資料</small></span>
                     <time datetime="${timestamp}">${m}/${d}</time>
                     <i class="fas fa-chevron-right dashboard-activity-chevron"></i>

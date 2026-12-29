@@ -2174,10 +2174,22 @@ textarea::placeholder {
 
 /* Dashboard home layout */
 #dashboard-section {
-    --dashboard-accent: #718A9A;
-    --dashboard-accent-strong: #587486;
-    --dashboard-accent-soft: #EEF2F4;
-    --dashboard-border: #E4EAED;
+    --dashboard-accent: #73968C;
+    --dashboard-accent-strong: #55786F;
+    --dashboard-accent-soft: #E9F1EC;
+    --dashboard-border: #E1E9E5;
+    --dashboard-tone-blue: #607FA9;
+    --dashboard-tone-blue-soft: #EAF0F8;
+    --dashboard-tone-green: #5F856C;
+    --dashboard-tone-green-soft: #EAF2EB;
+    --dashboard-tone-purple: #7E709A;
+    --dashboard-tone-purple-soft: #F0EDF6;
+    --dashboard-tone-amber: #98703A;
+    --dashboard-tone-amber-soft: #F7F0E5;
+    --dashboard-tone-coral: #A86461;
+    --dashboard-tone-coral-soft: #F6ECEA;
+    --dashboard-tone-teal: #4F7F7E;
+    --dashboard-tone-teal-soft: #E8F2F1;
 }
 
 #dashboard-section .bg-puzzle {
@@ -2189,9 +2201,10 @@ textarea::placeholder {
 }
 
 #dashboard-section .current-case-card {
+    background: linear-gradient(112deg, #EDF4EF 0%, #F0F3F8 58%, #F2EFF6 100%);
     border-color: var(--dashboard-border);
     border-radius: 20px;
-    box-shadow: 0 8px 26px rgba(60, 79, 91, .045);
+    box-shadow: 0 8px 26px rgba(60, 79, 91, .055);
 }
 
 #dashboard-section .case-puzzle-edge,
@@ -2230,7 +2243,7 @@ textarea::placeholder {
 
 #dashboard-section .dashboard-case-details .eyebrow {
     margin-bottom: 6px;
-    color: #74869A;
+    color: #77958B;
     font-size: .78rem;
     font-weight: 700;
 }
@@ -2251,12 +2264,12 @@ textarea::placeholder {
 
 #dashboard-section .case-desc {
     margin-top: 7px;
-    color: #7A8998;
+    color: #788D8A;
     font-size: .85rem;
 }
 
 #dashboard-section .case-desc i {
-    color: #97A6B5;
+    color: #8AA79A;
 }
 
 #dashboard-section .case-desc #display-case-age {
@@ -2274,27 +2287,27 @@ textarea::placeholder {
     display: inline-flex;
     align-items: center;
     padding: 7px 10px;
-    border: 1px solid #E6ECF1;
+    border: 1px solid #E1E9E4;
     border-radius: 999px;
-    background: #F8FAFC;
-    color: #687B8F;
+    background: #F6F9F7;
+    color: #6D8479;
     font-size: .74rem;
     font-weight: 650;
     white-space: nowrap;
 }
 
 #dashboard-section .dashboard-case-tags .tag.ok {
-    border-color: #DEE6E9;
-    background: #F2F5F6;
-    color: #657E8C;
+    border-color: #D8E6DC;
+    background: #EAF2ED;
+    color: #628272;
 }
 
 #dashboard-section .outline-button {
     padding: 9px 13px;
-    border: 1px solid #D7E0E8;
+    border: 1px solid #D7E4DC;
     border-radius: 10px;
     background: #fff;
-    color: #526A82;
+    color: #55796F;
     font-size: .82rem;
     font-weight: 700;
     white-space: nowrap;
@@ -2302,8 +2315,8 @@ textarea::placeholder {
 }
 
 #dashboard-section .outline-button:hover {
-    border-color: #B8C8D1;
-    background: #F6F8F9;
+    border-color: #B7D0C2;
+    background: #F6FAF7;
     color: var(--dashboard-accent-strong);
 }
 
@@ -2328,13 +2341,13 @@ textarea::placeholder {
 #dashboard-section .dashboard-section-heading h2,
 #dashboard-section .dashboard-panel-heading h2 {
     margin: 0;
-    color: #31475D;
+    color: #344D5B;
     font-size: 1.05rem;
     font-weight: 750;
 }
 
 #dashboard-section .dashboard-section-heading span {
-    color: #94A1AD;
+    color: #879A97;
     font-size: .8rem;
 }
 
@@ -2350,7 +2363,7 @@ textarea::placeholder {
 #dashboard-section .dashboard-panel {
     min-width: 0;
     padding: 20px;
-    border: 1px solid #E6ECF1;
+    border: 1px solid #E3EAE7;
     border-radius: 16px;
     background: #fff;
     box-shadow: 0 4px 16px rgba(35, 55, 75, .035);
@@ -2361,7 +2374,7 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-panel-count {
-    color: #93A0AE;
+    color: #899B98;
     font-size: .76rem;
 }
 
@@ -2375,7 +2388,7 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-text-link:hover {
-    color: #405F72;
+    color: #496F66;
 }
 
 #dashboard-section .dashboard-activity-list {
@@ -2398,7 +2411,7 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-activity-row:hover {
-    background: #F7F9FB;
+    background: #F5F8F6;
 }
 
 #dashboard-section .dashboard-activity-icon {
@@ -2412,6 +2425,36 @@ textarea::placeholder {
     color: var(--dashboard-accent-strong);
 }
 
+#dashboard-section .dashboard-activity-icon.activity-tone-records {
+    background: var(--dashboard-tone-blue-soft);
+    color: var(--dashboard-tone-blue);
+}
+
+#dashboard-section .dashboard-activity-icon.activity-tone-iep {
+    background: var(--dashboard-tone-green-soft);
+    color: var(--dashboard-tone-green);
+}
+
+#dashboard-section .dashboard-activity-icon.activity-tone-messages {
+    background: var(--dashboard-tone-purple-soft);
+    color: var(--dashboard-tone-purple);
+}
+
+#dashboard-section .dashboard-activity-icon.activity-tone-questions {
+    background: var(--dashboard-tone-teal-soft);
+    color: var(--dashboard-tone-teal);
+}
+
+#dashboard-section .dashboard-activity-icon.activity-tone-calendar {
+    background: var(--dashboard-tone-amber-soft);
+    color: var(--dashboard-tone-amber);
+}
+
+#dashboard-section .dashboard-activity-icon.activity-tone-home-log {
+    background: var(--dashboard-tone-coral-soft);
+    color: var(--dashboard-tone-coral);
+}
+
 #dashboard-section .dashboard-activity-copy {
     display: flex;
     flex: 1;
@@ -2420,7 +2463,7 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-activity-copy strong {
-    color: #43586D;
+    color: #465E69;
     font-size: .86rem;
 }
 
@@ -2431,14 +2474,14 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-activity-row time {
-    color: #8190A0;
+    color: #788F8A;
     font-size: .78rem;
     font-weight: 650;
     white-space: nowrap;
 }
 
 #dashboard-section .dashboard-activity-chevron {
-    color: #B2BDC7;
+    color: #ACBDB5;
     font-size: .7rem;
 }
 
@@ -2484,18 +2527,18 @@ textarea::placeholder {
 }
 
 #dashboard-section .dashboard-team-blue {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
+    background: var(--dashboard-tone-blue-soft);
+    color: var(--dashboard-tone-blue);
 }
 
 #dashboard-section .dashboard-team-green {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
+    background: var(--dashboard-tone-green-soft);
+    color: var(--dashboard-tone-green);
 }
 
 #dashboard-section .dashboard-team-rose {
-    background: var(--dashboard-accent-soft);
-    color: var(--dashboard-accent-strong);
+    background: var(--dashboard-tone-coral-soft);
+    color: var(--dashboard-tone-coral);
 }
 
 #dashboard-section .dashboard-team-copy {
@@ -2517,10 +2560,45 @@ textarea::placeholder {
 #dashboard-section .dashboard-team-note {
     margin: 10px 0 0;
     padding-top: 12px;
-    border-top: 1px solid #EEF1F4;
-    color: #8593A0;
+    border-top: 1px solid #E9EEEB;
+    color: #788F89;
     font-size: .76rem;
     line-height: 1.6;
+}
+
+#dashboard-section .modern-feature-card.theme-blue {
+    --module-tone: var(--dashboard-tone-blue);
+    --module-tone-soft: var(--dashboard-tone-blue-soft);
+}
+
+#dashboard-section .modern-feature-card.theme-green {
+    --module-tone: var(--dashboard-tone-green);
+    --module-tone-soft: var(--dashboard-tone-green-soft);
+}
+
+#dashboard-section .modern-feature-card.theme-purple {
+    --module-tone: var(--dashboard-tone-purple);
+    --module-tone-soft: var(--dashboard-tone-purple-soft);
+}
+
+#dashboard-section .modern-feature-card.theme-orange {
+    --module-tone: var(--dashboard-tone-amber);
+    --module-tone-soft: var(--dashboard-tone-amber-soft);
+}
+
+#dashboard-section .modern-feature-card.theme-red {
+    --module-tone: var(--dashboard-tone-coral);
+    --module-tone-soft: var(--dashboard-tone-coral-soft);
+}
+
+#dashboard-section .modern-feature-card.theme-cyan {
+    --module-tone: var(--dashboard-tone-teal);
+    --module-tone-soft: var(--dashboard-tone-teal-soft);
+}
+
+#dashboard-section .modern-feature-card .card-icon-box {
+    background: var(--module-tone-soft);
+    color: var(--module-tone);
 }
 
 @media (max-width: 1000px) {
